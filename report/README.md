@@ -78,8 +78,33 @@ The use of the State Pattern in the current design allows the following benefits
 
 ### TESTING
 
-- Screenshot of coverage report.
-- Link to mutation testing report.
+Unit testing was performed using JUnit 5 and Mockito to verify the correctness of the game's main components.
+
+Tests were implemented for the following classes:
+
+- Model: Position, Hero, Door, Coin, Wall, RandomMonster, PatrolMonster and TrackingMonster.
+
+- Arena: Arena and ArenaLoader.
+
+The tests cover object initialization, position handling, character movement, health management, enemy movement behaviour, level loading and rendering interactions.
+
+Mockito was used to mock Lanterna's TextGraphics interface, allowing rendering methods to be tested without requiring an actual terminal interface. These tests verify that the expected characters are drawn at the correct positions.
+
+Special attention was given to the different monster movement behaviours, including random movement, patrol direction changes and the TrackingMonster's target updates.
+
+All implemented tests were executed using the Gradle command:
+
+./gradlew test
+
+The test suite completed successfully, confirming that the tested functionality behaved as expected.
+
+Code Coverage
+
+A code coverage report will be added after configuring JaCoCo and generating the corresponding results.
+
+Mutation Testing
+
+Mutation testing results will be added after running PIT against the implemented unit tests.
 
 ### SELF-EVALUATION
 
