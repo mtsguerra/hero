@@ -152,6 +152,10 @@ Further tests targeting uncovered functionality and surviving mutations could im
 
 #### PIT Mutation Testing Report
 
+The following screenshot presents the PIT mutation testing results.
+
+![PIT Mutation Testing Report](docs/testing/pitest-coverage.png)
+
 [View the complete PIT Mutation Testing Report](docs/testing/pitest/index.html)
 
 ### SELF-EVALUATION
