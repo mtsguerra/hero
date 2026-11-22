@@ -1,85 +1,198 @@
 ## LDTS_05_g02 - Rogue-ish (pattent pending)
 
-> Include here one or two paragraphs explaining the main idea of the project, followed by a sentence identifying who the authors are.
+Rogue-ish is a text-based dungeon exploration game developed in Java using the Lanterna library. The player controls a hero who navigates through maze-like levels, collects coins, encounters different types of monsters, and tries to reach the exit to progress through the dungeon.
 
-**Example**:
+The game features predefined levels loaded from text files, walls that restrict movement, and three types of enemies with distinct behaviours: random movement, horizontal patrolling, and tracking the hero's last known position. The project focuses on object-oriented design, modularity, and software testing, providing a foundation for future features such as procedural level generation and combat.
 
-In this dungeon-crawling roguelike our hero has to delve into the 5 levels of the Dungeon of Yawgmoth to retrive the Amulet of Yendor at the very bottom! 
-
-This project was developed by Mariana Morais (up202006319@up.pt), Matheus Goncalves Guerra (202205324@up.pt) and Martinho Borges Cogumbreiro (up202305817@up.pt) for LPOO 2026⁄27.
-
-
+This project was developed by Mariana Morais (up202006319@up.pt), Matheus Goncalves Guerra (202205324@up.pt) and Martinho Borges Cogumbreiro (up202305817@up.pt) for LDTS 2026⁄27.
 
 ### IMPLEMENTED FEATURES
 
-> This section should contain a list of implemented features and their descriptions. In the end of the section, include two or three screenshots that illustrate the most important features.
+- **Hero Movement**: The player can move the hero through the dungeon, navigating corridors and open spaces while respecting the boundaries defined by walls.
 
-- Movement
-- Level Swapping
-- Enemies 
+- **Level Swapping**: The game includes multiple predefined dungeon levels, stored in external text files. Doors are used as exit points for progressing between levels.
+
+- **Enemies**: The game features three different types of monsters, each implementing its own movement behaviour:
+
+  - **RandomMonster:** Generates random movements to neighbouring positions.
+
+  - **PatrolMonster:** Moves horizontally and can reverse its direction.
+
+  - **TrackingMonster:** Moves towards the hero's last known position, updating its target every seven turns.
+
+- **Coin Collection**: Coins are distributed throughout the dungeon levels and can be collected by the hero.
+
+- **Health System**: The hero has a health attribute that can be initialized with a default or custom value.
+
+- **Level Loading**: The ArenaLoader class reads dungeon layouts from text files, identifying walls, coins, enemies, the hero's starting position and the exit door.
+
+- **Text-Based Rendering**: Game elements are represented using characters and colours through the Lanterna library.
 
 
 ### PLANNED FEATURES
 
 > This section is similar to the previous one but should list the features that are not yet implemented. Instead of screenshots you should include GUI mock-ups for the planned features.
 
-- Each level is proceduraly generated and consists of a 3 × 3 grid, each cell of which may contain a room or a corridor node.
-- The hero can engage in combat by moving into enemies to attack with a weapon equipped
+- **Procedural Level Generation**: Instead of relying exclusively on predefined text-based maps, future levels will be generated procedurally. Each dungeon level is planned to consist of a 3 × 3 grid, where each cell may contain a room or a corridor node. This will increase replayability by allowing different dungeon layouts to be created.
+
+- **Combat System**: The hero will be able to engage in combat with enemies by moving into their positions while carrying an equipped weapon. This will introduce additional gameplay mechanics and require further development of the existing health and enemy systems.
 
 ### DESIGN
 
-> This section should be organized in different subsections, each describing a different design problem that you had to solve during the project. Each subsection should be organized in four different parts:
-
-
-- **Problem in Context.** The description of the design context and the concrete problem that motivated the instantiation of the pattern. Someone else other than the original developer should be able to read and understand all the motivations for the decisions made. When refering to the implementation before the pattern was applied, don’t forget to [link to the relevant lines of code](https://help.github.com/en/articles/creating-a-permanent-link-to-a-code-snippet) in the appropriate version.
-- **The Pattern.** Identify the design pattern to be applied, why it was selected and how it is a good fit considering the existing design context and the problem at hand.
-- **Implementation.** Show how the pattern roles, operations and associations were mapped to the concrete design classes. Illustrate it with a UML class diagram, and refer to the corresponding source code with links to the relevant lines (these should be [relative links](https://help.github.com/en/articles/about-readmes#relative-links-and-image-paths-in-readme-files). When doing this, always point to the latest version of the code.
-- **Consequences.** Benefits and liabilities of the design after the pattern instantiation, eventually comparing these consequences with those of alternative solutions.
-
-**Example of one of such subsections**:
-
-------
-
-#### THE JUMP ACTION OF THE KANGAROOBOY SHOULD BEHAVE DIFFERENTLY DEPENDING ON ITS STATE
+SUPPORTING DIFFERENT MONSTER MOVEMENT BEHAVIOURS
 
 **Problem in Context**
 
-There was a lot of scattered conditional logic when deciding how the KangarooBoy should behave when jumping, as the jumps should be different depending on the items that came to his possession during the game (an helix will alow him to fly, driking a potion will allow him to jump double the height, etc.). This is a violation of the **Single Responsability Principle**. We could concentrate all the conditional logic in the same method to circumscribe the issue to that one method but the **Single Responsability Principle** would still be violated.
+The game contains different types of monsters that must exhibit distinct movement behaviours. Implementing all movement rules inside a single monster class would increase complexity and require conditional statements to distinguish between enemy types.
 
-**The Pattern**
+**Design Approach**
 
-We have applied the **State** pattern. This pattern allows you to represent different states with different subclasses. We can switch to a different state of the application by switching to another implementation (i.e., another subclass). This pattern allowed to address the identified problems because […].
+The implementation uses inheritance and polymorphism to separate monster movement behaviours. The abstract Monster class defines a common interface through the abstract move() method, while each concrete monster subclass provides its own implementation.
 
 **Implementation**
 
-The following figure shows how the pattern’s roles were mapped to the application classes.
+The abstract Monster class extends Element and declares the move() method. Three concrete subclasses implement different movement strategies:
 
-![img]()
+- RandomMonster: generates random movements.
 
-These classes can be found in the following files:
+- PatrolMonster: moves horizontally and supports direction reversal.
 
-- [Character](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/Character.java)
-- [JumpAbilityState](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/JumpAbilityState.java)
-- [DoubleJumpState](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/DoubleJumpState.java)
-- [HelicopterState](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/HelicopterState.java)
-- [IncreasedGravityState](https://web.fe.up.pt/~arestivo/page/courses/2021/lpoo/template/src/main/java/IncreasedGravityState.java)
+- TrackingMonster: moves towards the hero's last known position.
+
+Relevant source files:
+
+- Monster.java
+
+- RandomMonster.java
+
+- PatrolMonster.java
+
+- TrackingMonster.java
 
 **Consequences**
 
-The use of the State Pattern in the current design allows the following benefits:
+This design separates the movement logic of different enemy types, improving readability and maintainability. New monster types can be introduced by extending the common base class and implementing their own movement behaviour.
 
-- The several states that represent the character’s hability to jump become explicit in the code, instead of relying on a series of flags.
-- We don’t need to have a long set of conditional if or switch statements associated with the various states; instead, polimorphism is used to activate the right behavior.
-- There are now more classes and instances to manage, but still in a reasonable number.
+However, inheritance also introduces some coupling between the base class and its subclasses. A composition-based approach could provide additional flexibility if movement behaviours need to be changed dynamically in future versions.
 
 #### KNOWN CODE SMELLS
 
-> This section should describe 3 to 5 different code smells that you have identified in your current implementation.
+During the development of the game, we identified some areas of the code that could benefit from refactoring.
+
+**1. Magic Numbers in TrackingMonster**
+
+The `TrackingMonster` class uses the value `7` to determine how frequently the monster updates the hero's last known position.
+
+This value is hardcoded, making the behaviour less configurable and its purpose less immediately clear.
+
+A possible improvement would be to replace it with a named constant, such as `TRACKING_INTERVAL`.
+
+**2. Duplicated Random Movement Logic**
+
+The `RandomMonster` and `TrackingMonster` classes both contain logic for generating random movements.
+
+This duplication may increase maintenance effort if the movement rules need to change.
+
+A possible improvement would be to extract the shared random movement logic into a reusable method or component.
+
+**3. Multiple Responsibilities in ArenaLoader**
+
+The `ArenaLoader` class is responsible for reading level files, interpreting map characters and constructing the corresponding game elements.
+
+Combining these responsibilities can make the class more difficult to maintain and extend, particularly if additional level formats are introduced.
+
+A possible improvement would be to separate file reading, map parsing and object creation into dedicated components.
+
+**4. Coupling Between Model and Rendering**
+
+Some game model classes, such as `Coin`, `Wall` and the monster classes, contain rendering methods that depend directly on Lanterna's `TextGraphics`.
+
+This creates coupling between the game model and the presentation library, potentially making it harder to change the graphical interface independently.
+
+A possible improvement would be to move rendering responsibilities into dedicated view classes, keeping game logic separate from presentation.
+
 
 ### TESTING
 
-- Screenshot of coverage report.
-- Link to mutation testing report.
+Unit testing was performed using **JUnit 5** and **Mockito** to verify the correctness of the game's main components.
+
+Tests were implemented for the following classes:
+
+- **Model**: Position, Hero, Door, Coin, Wall, RandomMonster, PatrolMonster and TrackingMonster.
+
+- **Arena**: Arena and ArenaLoader.
+
+The tests cover object initialization, position handling, character movement, health management, enemy movement behaviour, level loading and rendering interactions.
+
+**Mockito** was used to mock Lanterna's TextGraphics interface, allowing rendering methods to be tested without requiring an actual terminal interface. These tests verify that the expected characters are drawn at the correct positions.
+
+Special attention was given to the different monster movement behaviours, including random movement, patrol direction changes and the TrackingMonster's target updates.
+
+All implemented tests were executed using the Gradle command:
+
+`./gradlew test`
+
+The test suite completed successfully, confirming that the tested functionality behaved as expected.
+
+### Code Coverage
+
+Code coverage was measured using JaCoCo, integrated into the Gradle build.
+
+The report was generated using:
+
+./gradlew clean test jacocoTestReport
+
+The results were:
+
+| Package | Instruction Coverage | Branch Coverage |
+|---|---:|---:|
+| model | 83% | 77% |
+| arena | 35% | 25% |
+| default | 0% | 0% |
+| **Total** | **44%** | **28%** |
+
+#### JaCoCo Coverage Report
+
+![JaCoCo Coverage Report](docs/testing/jacoco-coverage.png)
+
+The model package achieved the highest coverage, reflecting the unit tests implemented for the game's entities and their behaviour.
+
+The lower overall coverage is mainly due to application and arena functionality that is not yet extensively tested. Further integration and interaction tests may improve these results.
+
+The coverage report was generated successfully with JaCoCo.
+
+### Mutation Testing
+
+Mutation testing was performed using **PIT (Pitest)**, integrated into the Gradle build, to evaluate the effectiveness of the implemented unit tests.
+
+The analysis was executed using:
+
+`./gradlew clean test pitest`
+
+The results were:
+
+| Metric | Result |
+|---|---:|
+| Line Coverage (PIT) | 57% |
+| Generated Mutations | 157 |
+| Killed Mutations | 67 |
+| Mutation Score | 43% |
+| Test Strength | 83% |
+| Mutations with No Coverage | 76 |
+
+The results show that the existing unit tests successfully detect most mutations in the code they exercise, as reflected by the 83% test strength.
+
+However, the overall mutation score is lower because some parts of the application are not yet covered by the implemented tests.
+
+Further tests targeting uncovered functionality and surviving mutations could improve these results.
+
+#### PIT Mutation Testing Report
+
+The following screenshot presents the PIT mutation testing results.
+
+![PIT Mutation Testing Report](docs/testing/pitest-coverage.png)
+
+[View the complete PIT Mutation Testing Report](docs/testing/pitest/index.html)
 
 ### SELF-EVALUATION
 
@@ -87,5 +200,4 @@ The use of the State Pattern in the current design allows the following benefits
 
 **Example**:
 
-- John Doe: 40%
-- Jane Doe: 60%
+To be completed by the group 
