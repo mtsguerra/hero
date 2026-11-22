@@ -100,11 +100,59 @@ The test suite completed successfully, confirming that the tested functionality 
 
 ### Code Coverage
 
-A code coverage report will be added after configuring JaCoCo and generating the corresponding results.
+Code coverage was measured using JaCoCo, integrated into the Gradle build.
+
+The report was generated using:
+
+./gradlew clean test jacocoTestReport
+
+The results were:
+
+| Package | Instruction Coverage | Branch Coverage |
+|---|---:|---:|
+| model | 83% | 77% |
+| arena | 35% | 25% |
+| default | 0% | 0% |
+| **Total** | **44%** | **28%** |
+
+#### JaCoCo Coverage Report
+
+![JaCoCo Coverage Report](docs/testing/jacoco-coverage.png)
+
+The model package achieved the highest coverage, reflecting the unit tests implemented for the game's entities and their behaviour.
+
+The lower overall coverage is mainly due to application and arena functionality that is not yet extensively tested. Further integration and interaction tests may improve these results.
+
+The coverage report was generated successfully with JaCoCo.
 
 ### Mutation Testing
 
-Mutation testing results will be added after running PIT against the implemented unit tests.
+Mutation testing was performed using **PIT (Pitest)**, integrated into the Gradle build, to evaluate the effectiveness of the implemented unit tests.
+
+The analysis was executed using:
+
+`./gradlew clean test pitest`
+
+The results were:
+
+| Metric | Result |
+|---|---:|
+| Line Coverage (PIT) | 57% |
+| Generated Mutations | 157 |
+| Killed Mutations | 67 |
+| Mutation Score | 43% |
+| Test Strength | 83% |
+| Mutations with No Coverage | 76 |
+
+The results show that the existing unit tests successfully detect most mutations in the code they exercise, as reflected by the 83% test strength.
+
+However, the overall mutation score is lower because some parts of the application are not yet covered by the implemented tests.
+
+Further tests targeting uncovered functionality and surviving mutations could improve these results.
+
+#### PIT Mutation Testing Report
+
+[View the complete PIT Mutation Testing Report](docs/testing/pitest/index.html)
 
 ### SELF-EVALUATION
 

@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'application'
     id 'groovy' // Required for Spock
+    id 'jacoco'
     id 'info.solidsoft.pitest' version '1.15.0' // Mutation testing
 }
 
@@ -36,6 +37,15 @@ test {
 }
 
 pitest {
-    junit5PluginVersion = '1.0.0'
+    junit5PluginVersion = '1.2.3'
     targetClasses = ['model.*', 'arena.*'] // Classes under mutation test
+}
+
+jacocoTestReport {
+    dependsOn test
+
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }
