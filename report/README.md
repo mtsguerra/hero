@@ -6,26 +6,30 @@
 
 In this dungeon-crawling roguelike our hero has to delve into the 5 levels of the Dungeon of Yawgmoth to retrive the Amulet of Yendor at the very bottom! 
 
-This project was developed by *name last* (*email@fe.up.pt*) and || for LPOO 2026⁄27.
+This project was developed by Mariana Morais (up202006319@up.pt), Matheus Goncalves Guerra (202205324@up.pt) and Martinho Borges Cogumbreiro (up202305817@up.pt) for LPOO 2026⁄27.
+
+
 
 ### IMPLEMENTED FEATURES
 
 > This section should contain a list of implemented features and their descriptions. In the end of the section, include two or three screenshots that illustrate the most important features.
 
 - Movement
+- Level Swapping
+- Enemies 
 
 
 ### PLANNED FEATURES
 
 > This section is similar to the previous one but should list the features that are not yet implemented. Instead of screenshots you should include GUI mock-ups for the planned features.
 
-
-Each level is proceduraly generated and consists of a 3 × 3 grid, each cell of which may contain a room or a corridor node.
-
+- Each level is proceduraly generated and consists of a 3 × 3 grid, each cell of which may contain a room or a corridor node.
+- The hero can engage in combat by moving into enemies to attack with a weapon equipped
 
 ### DESIGN
 
 > This section should be organized in different subsections, each describing a different design problem that you had to solve during the project. Each subsection should be organized in four different parts:
+
 
 - **Problem in Context.** The description of the design context and the concrete problem that motivated the instantiation of the pattern. Someone else other than the original developer should be able to read and understand all the motivations for the decisions made. When refering to the implementation before the pattern was applied, don’t forget to [link to the relevant lines of code](https://help.github.com/en/articles/creating-a-permanent-link-to-a-code-snippet) in the appropriate version.
 - **The Pattern.** Identify the design pattern to be applied, why it was selected and how it is a good fit considering the existing design context and the problem at hand.
