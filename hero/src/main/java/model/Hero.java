@@ -1,10 +1,5 @@
 package model;
 
-import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 public class Hero extends Element {
 
     private int speed = 1;
@@ -44,17 +39,4 @@ public class Hero extends Element {
     public void setHealth(int health) {
         this.health = health;
     }
-
-    /**
-     * Draws the hero.
-     * @param graphics The text graphics object to draw on.
-     */
-    @Override
-    public void draw(TextGraphics graphics){
-        graphics.setForegroundColor(TextColor.Factory.fromString("#04471c"));
-        graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(new TerminalPosition(position.getX(),
-                position.getY()), "X");
-    }
-
 }

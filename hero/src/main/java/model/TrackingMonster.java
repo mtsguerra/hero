@@ -1,10 +1,5 @@
 package model;
 
-import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 import java.util.Random;
 
 public class TrackingMonster extends Monster {
@@ -49,12 +44,5 @@ public class TrackingMonster extends Monster {
         }
 
         return new Position(getPosition().getX() + stepX, getPosition().getY() + stepY);
-    }
-
-    @Override
-    public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FF8800")); // Orange hunter
-        graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(new TerminalPosition(getPosition().getX(), getPosition().getY()), "T");
     }
 }
