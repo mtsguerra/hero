@@ -6,6 +6,7 @@ import model.Monster;
 import model.Position;
 import model.Wall;
 import model.arena.Arena;
+import model.Item;
 
 public class ArenaViewer {
     private final HeroViewer heroViewer = new HeroViewer();
@@ -13,6 +14,7 @@ public class ArenaViewer {
     private final CoinViewer coinViewer = new CoinViewer();
     private final DoorViewer doorViewer = new DoorViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
+    private final ItemViewer itemViewer = new ItemViewer();
 
     /**
      * Draws the arena elements on the screen.
@@ -31,6 +33,7 @@ public class ArenaViewer {
         for (Wall wall : arena.getWalls()) wallViewer.draw(wall, gui);
         if (arena.getDoor() != null) doorViewer.draw(arena.getDoor(), gui);
         for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
+        for (Item item : arena.getItems()) itemViewer.draw(item, gui);
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
 

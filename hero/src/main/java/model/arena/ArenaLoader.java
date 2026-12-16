@@ -13,11 +13,13 @@ public class ArenaLoader {
     private final int width;
     private final int height;
     private final List<Wall> walls = new ArrayList<>();
-    private final boolean[][] wallGrid;
     private final List<Coin> coins = new ArrayList<>();
-    private Door door;
+    private final List<Item> items = new ArrayList<>();
     private final List<Monster> monsters = new ArrayList<>();
+    private final boolean[][] wallGrid;
     private Hero hero;
+    private Door door;
+
 
     public ArenaLoader(String resourcePath) throws IOException {
         InputStream stream = getClass().getClassLoader().getResourceAsStream(resourcePath);
@@ -77,6 +79,7 @@ public class ArenaLoader {
                         walls.add(new Wall(x, y));
                         wallGrid[x][y] = true;
                     }
+                    case '!' -> items.add(new HealthPotion(x, y));
                     case 'O' -> coins.add(new Coin(x, y));
                     case 'D' -> this.door = new Door(x, y);
                     case 'R' -> monsters.add(new RandomMonster(x, y));
@@ -91,24 +94,35 @@ public class ArenaLoader {
     public int getWidth() {
         return width;
     }
+
     public int getHeight() {
         return height;
     }
+
     public Hero getHero() {
         return hero;
     }
+
     public List<Wall> getWalls() {
         return walls;
     }
+
     public boolean[][] getWallGrid() {
         return wallGrid;
     }
+
     public List<Coin> getCoins() {
         return coins;
     }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
     public List<Monster> getMonsters() {
         return monsters;
     }
+
     public Door getDoor() {
         return door;
     }

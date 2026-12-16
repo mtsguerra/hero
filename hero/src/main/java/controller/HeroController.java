@@ -5,6 +5,7 @@ import model.Coin;
 import model.Position;
 import model.arena.Arena;
 import model.Monster;
+import model.Item;
 
 public class HeroController {
     private final Arena arena;
@@ -39,6 +40,7 @@ public class HeroController {
         if (!arena.canMoveElement(position)) return false;
         arena.getHero().setPosition(position);
         retrieveCoins();
+        pickUpItem();
         verifyDoorCollision();
         return true;
     }
@@ -55,6 +57,19 @@ public class HeroController {
         }
         if (arena.getCoinsCollected() >= 5 && arena.getDoor() != null) {
             arena.getDoor().setOpen(true);
+        }
+    }
+
+    /**
+     * Picks the item at the hero's position.
+     */
+    private void pickUpItem() {
+        for (Item item : arena.getItems()) {
+            if (item.getPosition().equals(arena.getHero().getPosition())) {
+                item.applyTo(arena.getHero());
+                arena.removeItem(item);
+                break; // no other item will be at the same position
+            }
         }
     }
 
