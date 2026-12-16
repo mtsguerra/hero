@@ -1,4 +1,4 @@
-package arena;
+package model.arena;
 
 import org.junit.jupiter.api.Test;
 import java.io.IOException;

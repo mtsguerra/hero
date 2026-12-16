@@ -1,4 +1,4 @@
-package arena;
+package model.arena;
 
 import model.*;
 

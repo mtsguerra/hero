@@ -1,29 +1,27 @@
 package model;
 
-import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
+import model.movement.MovementStrategy;
 
-import java.util.Random;
+import java.util.function.Predicate;
 
 public abstract class Monster extends Element {
-
-    public Monster(int x, int y) {
-        super(x,y);
-    }
-
-    public abstract Position move();
+    private final MovementStrategy strategy;
 
     /**
-     * Draws the monster.
-     * @param graphics The text graphics object to draw on.
+     * Initializes a monster at the specified position.
+     * @param x The x-coordinate of the monster.
+     * @param y The y-coordinate of the monster.
+     * @param strategy The strategy that decides how the monster moves.
      */
-    @Override
-    public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#000000"));
-        graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(new TerminalPosition(position.getX(),
-                position.getY()), "M");
+    public Monster(int x, int y, MovementStrategy strategy) {
+        super(x, y);
+        this.strategy = strategy;
+    }
+    /**
+     * Moves the monster to the position chosen by its movement strategy.
+     * @param walkable Tells whether a position can be occupied.
+     */
+    public void move(Predicate<Position> walkable) {
+        setPosition(strategy.move(getPosition(), walkable));
     }
 }
