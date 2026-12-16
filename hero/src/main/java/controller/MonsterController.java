@@ -44,32 +44,32 @@ public class MonsterController {
         }
     }
 
-/**
- * Verifies if the hero collides with any monsters in the arena.
- * Iterates through the list of monsters to check if any monster's position matches
- * the hero's current position. If a match is found, the hero's health is decreased
- * by 10, and the monster is moved to an adjacent position not occupied by a wall.
- */
-public void checkCollisions() {
-    for (Monster monster : arena.getMonsters()) {
-        if (monster.getPosition().equals(arena.getHero().getPosition())) {
-            arena.getHero().decreaseHealth(10);
+    /**
+     * Verifies if the hero collides with any monsters in the arena.
+     * Iterates through the list of monsters to check if any monster's position matches
+     * the hero's current position. If a match is found, the hero's health is decreased
+     * by 10, and the monster is moved to an adjacent position not occupied by a wall.
+     */
+    public void checkCollisions() {
+        for (Monster monster : arena.getMonsters()) {
+            if (monster.getPosition().equals(arena.getHero().getPosition())) {
+                arena.getHero().decreaseHealth(10);
 
-            Position[] adjacentPositions = new Position[]{
-                    new Position(monster.getPosition().getX() + 1, monster.getPosition().getY()),
-                    new Position(monster.getPosition().getX() - 1, monster.getPosition().getY()),
-                    new Position(monster.getPosition().getX(), monster.getPosition().getY() + 1),
-                    new Position(monster.getPosition().getX(), monster.getPosition().getY() - 1)
-            };
+                Position[] adjacentPositions = new Position[]{
+                        new Position(monster.getPosition().getX() + 1, monster.getPosition().getY()),
+                        new Position(monster.getPosition().getX() - 1, monster.getPosition().getY()),
+                        new Position(monster.getPosition().getX(), monster.getPosition().getY() + 1),
+                        new Position(monster.getPosition().getX(), monster.getPosition().getY() - 1)
+                };
 
-            for (Position adj : adjacentPositions) {
-                if (arena.canMoveElement(adj) && !adj.equals(arena.getHero().getPosition())) {
-                    monster.setPosition(adj);
-                    break;
+                for (Position adj : adjacentPositions) {
+                    if (arena.canMoveElement(adj) && !adj.equals(arena.getHero().getPosition())) {
+                        monster.setPosition(adj);
+                        break;
+                    }
                 }
+                return;
             }
-            return;
         }
     }
-}
 }

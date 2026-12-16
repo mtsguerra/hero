@@ -14,7 +14,8 @@ public class ArenaController {
 
     /**
      * Advances the game by one turn.
-     * The monsters only act when the hero actually moves.
+     * If the hero moved, moves the monsters and verifies if the hero collides
+     * with any monster. The monsters only act when the hero actually moves.
      * @param action The action chosen by the player.
      */
     public void step(GUI.ACTION action) {

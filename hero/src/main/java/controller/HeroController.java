@@ -35,6 +35,9 @@ public class HeroController {
         return true;
     }
 
+    /**
+     * Removes a coin from the arena if it is at the same position as the hero.
+     */
     private void retrieveCoins() {
         for (Coin coin : arena.getCoins()) {
             if (coin.getPosition().equals(arena.getHero().getPosition())) {
