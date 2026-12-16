@@ -4,6 +4,7 @@ public class Hero extends Element {
 
     private int speed = 1;
     private int health = 100;
+    private int attackPower = 10;
 
     /**
      * Initializes a hero at the specified position.
@@ -34,6 +35,9 @@ public class Hero extends Element {
     }
     public boolean isDead(){
         return health <= 0;
+    }
+    public int getAttackPower() {
+        return attackPower;
     }
 
     public void setHealth(int health) {
