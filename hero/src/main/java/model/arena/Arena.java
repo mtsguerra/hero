@@ -80,6 +80,13 @@ public class Arena {
     public int getMonstersKilled() {
         return monstersKilled;
     }
+    public void collectCoin(Coin coin) {
+        coins.remove(coin);
+        coinsCollected++;
+    }
+    public void setLevelCompleted(boolean levelCompleted) {
+        this.levelCompleted = levelCompleted;
+    }
     public void incrementMonstersKilled() {
         this.monstersKilled++;
     }
@@ -150,7 +157,7 @@ public class Arena {
      * @param position The position to check.
      * @return True if the element can move to the position, false otherwise.
      */
-    private boolean canMoveElement(Position position){
+    public boolean canMoveElement(Position position){
         int x = position.getX();
         int y = position.getY();
         if (x < 0 || x >= width || y < 0 || y >= height){
