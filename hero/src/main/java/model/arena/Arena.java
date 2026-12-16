@@ -48,43 +48,68 @@ public class Arena {
     public List<Wall> getWalls() {
         return walls;
     }
+
     public List<Coin> getCoins() {
         return coins;
     }
+
     public List<Monster> getMonsters() {
         return monsters;
     }
+
     public Door getDoor() {
         return door;
     }
+
     public int getWidth() {
         return width;
     }
+
     public int getHeight() {
         return height;
     }
+
     public Hero getHero() {
         return hero;
     }
+
     public boolean isLevelCompleted() {
         return levelCompleted;
     }
+
     public int getCoinsCollected() {
         return coinsCollected;
     }
+
     public int getMonstersKilled() {
         return monstersKilled;
     }
+
+    public Monster getMonsterAt(Position position) {
+        for (Monster monster : monsters) {
+            if (monster.getPosition().equals(position)) return monster;
+        }
+        return null;
+    }
+
+    public void killMonster(Monster monster) {
+        monsters.remove(monster);
+        monstersKilled++;
+    }
+
     public void collectCoin(Coin coin) {
         coins.remove(coin);
         coinsCollected++;
     }
+
     public void setLevelCompleted(boolean levelCompleted) {
         this.levelCompleted = levelCompleted;
     }
+
     public void incrementMonstersKilled() {
         this.monstersKilled++;
     }
+
     public boolean verifyGameOver(){
         return hero.isDead();
     }

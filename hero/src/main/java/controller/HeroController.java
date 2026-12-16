@@ -4,6 +4,7 @@ import gui.GUI;
 import model.Coin;
 import model.Position;
 import model.arena.Arena;
+import model.Monster;
 
 public class HeroController {
     private final Arena arena;
@@ -27,8 +28,15 @@ public class HeroController {
             case RIGHT -> arena.getHero().moveRight();
             default -> null;
         };
-        if (position == null || !arena.canMoveElement(position)) return false;
+        if (position == null) return false;
 
+        Monster target = arena.getMonsterAt(position);
+        if (target != null) {
+            attack(target);
+            return true;   // the turn is spent attacking, the hero stays in place
+        }
+
+        if (!arena.canMoveElement(position)) return false;
         arena.getHero().setPosition(position);
         retrieveCoins();
         verifyDoorCollision();
@@ -48,6 +56,15 @@ public class HeroController {
         if (arena.getCoinsCollected() >= 5 && arena.getDoor() != null) {
             arena.getDoor().setOpen(true);
         }
+    }
+
+    /**
+     * Attacks a monster, removing it from the arena if it dies.
+     * @param monster The monster being attacked.
+     */
+    private void attack(Monster monster) {
+        monster.takeDamage(arena.getHero().getAttackPower());
+        if (monster.isDead()) arena.killMonster(monster);
     }
 
     private void verifyDoorCollision() {
