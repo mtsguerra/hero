@@ -50,6 +50,18 @@ public class Arena {
         }
     }
 
+    public List<Wall> getWalls() {
+        return walls;
+    }
+    public List<Coin> getCoins() {
+        return coins;
+    }
+    public List<Monster> getMonsters() {
+        return monsters;
+    }
+    public Door getDoor() {
+        return door;
+    }
     public int getWidth() {
         return width;
     }
