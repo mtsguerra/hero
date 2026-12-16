@@ -17,6 +17,7 @@ public class TrackingMovement implements MovementStrategy {
         this.hero = hero;
         this.lastKnownTarget = hero.getPosition();
     }
+
     @Override
     public Position move(Position current, Predicate<Position> walkable) {
         stepCounter++;
