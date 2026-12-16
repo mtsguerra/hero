@@ -14,33 +14,11 @@ public class MonsterController {
 
     /**
      * Moves the monsters.
-     * Handles deterministic bouncing for patrol monsters and random attempts
-     * for others.
+     * Each monster decides its next position with its own movement strategy.
      */
     public void moveMonsters() {
         for (Monster monster : arena.getMonsters()) {
-            if (monster instanceof PatrolMonster patrolMonster) {
-                Position next = patrolMonster.move();
-                if (arena.canMoveElement(next)) {
-                    patrolMonster.setPosition(next);
-                } else {
-                    // wall hit: invert direction and take a step back
-                    patrolMonster.reverseDirection();
-                    Position bounce = patrolMonster.move();
-                    if (arena.canMoveElement(bounce)) {
-                        patrolMonster.setPosition(bounce);
-                    }
-                }
-            } else {
-                int tries = 0;
-                while (tries++ < 11) {
-                    Position newPosition = monster.move();
-                    if (arena.canMoveElement(newPosition)) {
-                        monster.setPosition(newPosition);
-                        break;
-                    }
-                }
-            }
+            monster.move(arena::canMoveElement);
         }
     }
 

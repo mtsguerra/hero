@@ -33,6 +33,7 @@ public class Arena {
             this.width = loader.getWidth();
             this.height = loader.getHeight();
             this.hero = loader.getHero();
+            // sets the health carried over from the previous level
             this.hero.setHealth(initialHeroHealth);
             this.walls = loader.getWalls();
             this.wallGrid = loader.getWallGrid();

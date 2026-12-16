@@ -7,6 +7,11 @@ import model.RandomMonster;
 import model.TrackingMonster;
 
 public class MonsterViewer implements ElementViewer<Monster> {
+    /**
+     * Draws the monster.
+     * @param monster The monster to draw.
+     * @param gui The GUI to draw on.
+     */
     @Override
     public void draw(Monster monster, GUI gui) {
         char c = switch (monster) {

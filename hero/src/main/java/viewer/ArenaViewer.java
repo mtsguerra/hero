@@ -51,6 +51,7 @@ public class ArenaViewer {
      * @param totalScore The current total score.
      * @param timeBonus The current time bonus.
      */
+    // hud on top wall.
     private void drawHud(Arena arena, GUI gui, int totalScore, int timeBonus) {
         String hpText = " HP:" + arena.getHero().getHealth() + " ";
         String coinText = arena.getDoor() != null && arena.getDoor().isOpen()
