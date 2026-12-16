@@ -1,22 +1,17 @@
+import controller.ArenaController;
+import gui.GUI;
+import gui.LanternaGUI;
+import model.Position;
 import model.arena.Arena;
-
-import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
+import viewer.ArenaViewer;
 
 import java.io.IOException;
 import java.util.List;
 
 public class Game {
-    private Screen screen;
+    private GUI gui;
+    private final ArenaViewer arenaViewer = new ArenaViewer();
+    private ArenaController arenaController;
     private Arena arena;
     private final List<String> levelFiles = List.of("levels/level1.txt", "levels/level2.txt");
     private int currentLevelIndex = 0;
@@ -32,25 +27,13 @@ public class Game {
     /**
      * Initializes the game.
      */
-    public Game() {
-        try {
-            loadCurrentLevel();
-            TerminalSize terminalSize = new TerminalSize(arena.getWidth(), arena.getHeight());
-            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
-                    .setInitialTerminalSize(terminalSize);
-            Terminal terminal = terminalFactory.createTerminal();
-            this.screen = new TerminalScreen(terminal);
-
-            this.screen.setCursorPosition(null);
-            this.screen.startScreen();
-            this.screen.doResizeIfNecessary();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public Game() throws IOException {
+        loadCurrentLevel();
+        this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight());
     }
-
     private void loadCurrentLevel() {
         this.arena = new Arena(levelFiles.get(currentLevelIndex), this.heroHealth);
+        this.arenaController = new ArenaController(arena);
         this.levelStartTimeMs = System.currentTimeMillis();
     }
 
@@ -101,32 +84,17 @@ public class Game {
      * @throws IOException If an I/O error occurs.
      */
     private void draw() throws IOException {
-        this.screen.clear();
-        arena.draw(screen.newTextGraphics(), getTotalCurrentScore(), getCurrentTimeBonus());
+        gui.clear();
+        arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus());
 
         if (gameWon) {
-            TextGraphics g = screen.newTextGraphics();
-            g.setBackgroundColor(TextColor.Factory.fromString("#008800"));
-            g.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
-            g.enableModifiers(SGR.BOLD);
-
             String winMsg = "VICTORY! Final Score: " + accumulatedScore + " (R: Restart | Q: Quit)";
             int startX = Math.max(1, (arena.getWidth() - winMsg.length()) / 2);
-            g.putString(new TerminalPosition(startX, arena.getHeight() / 2), winMsg);
-            g.clearModifiers();
+            gui.drawText(new Position(startX, arena.getHeight() / 2), winMsg, "#FFFFFF", "#008800");
         }
 
-        this.screen.refresh();
+        gui.refresh();
     }
-
-    /**
-     * Processes a key input.
-     * @param key The key input to be processed.
-     */
-    private void processKey(KeyStroke key) {
-        arena.processKey(key);
-    }
-
     /**
      * Runs the game.
      */
@@ -134,28 +102,26 @@ public class Game {
         try {
             while (true) {
                 draw();
-                KeyStroke key = screen.readInput();
-                if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q'){
-                    screen.close();
+                GUI.ACTION action = gui.getNextAction();
+                if (action == GUI.ACTION.QUIT) {
+                    gui.close();
                     break;
                 }
-                if (key.getKeyType() == KeyType.EOF) break;
 
                 if (arena.verifyGameOver() || gameWon) {
-                    if (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
+                    if (action == GUI.ACTION.RESTART) {
                         restartGame();
                     }
                     continue;
                 }
 
-                processKey(key);
+                arenaController.step(action);
 
                 if (arena.isLevelCompleted()) {
                     nextLevel();
                 }
             }
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
