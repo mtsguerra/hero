@@ -1,8 +1,11 @@
+package game;
+
 import controller.ArenaController;
 import gui.GUI;
 import gui.LanternaGUI;
 import model.Position;
 import model.arena.Arena;
+import state.*;
 import viewer.ArenaViewer;
 
 import java.io.IOException;
@@ -15,7 +18,7 @@ public class Game {
     private Arena arena;
     private final List<String> levelFiles = List.of("levels/level1.txt", "levels/level2.txt");
     private int currentLevelIndex = 0;
-    private boolean gameWon = false;
+    private State state = new PlayingState();
     private int heroHealth = 100;
 
     //scoring fields
@@ -37,23 +40,24 @@ public class Game {
         this.levelStartTimeMs = System.currentTimeMillis();
     }
 
-    private void restartGame() {
+    public void restartGame() {
         this.currentLevelIndex = 0;
         this.accumulatedScore = 0;
         this.heroHealth = 100;
-        this.gameWon = false;
+        this.state = new PlayingState();
         loadCurrentLevel();
     }
 
     private int getCurrentTimeBonus() {
-        if (gameWon || arena.verifyGameOver()) {
+        if (state.isFinished()) {
             return 0;
         }
         long elapsedSeconds = (System.currentTimeMillis() - levelStartTimeMs) / 1000;
         return (int) Math.max(0, INITIAL_TIME_BONUS - (elapsedSeconds * TIME_PENALTY_PER_SEC));
     }
-    private int getTotalCurrentScore() {
-        if (gameWon) {
+
+    public int getTotalCurrentScore() {
+        if (state.isVictory()) {
             return accumulatedScore;
         }
         return accumulatedScore
@@ -62,7 +66,12 @@ public class Game {
                 + getCurrentTimeBonus();
     }
 
-    private void nextLevel() {
+    public void setState(State state) { this.state = state; }
+    public ArenaController getArenaController() { return arenaController; }
+    public Arena getArena() { return arena; }
+    public int getAccumulatedScore() { return accumulatedScore; }
+
+    public void nextLevel() {
         // Bank the current level's score plus bonuses into the persistent bank
         accumulatedScore += (arena.getCoinsCollected() * 100)
                 + (arena.getMonstersKilled() * 150)
@@ -75,7 +84,7 @@ public class Game {
         if (currentLevelIndex < levelFiles.size()) {
             loadCurrentLevel();
         } else {
-            this.gameWon = true;
+            setState(new VictoryState());
         }
     }
 
@@ -86,15 +95,15 @@ public class Game {
     private void draw() throws IOException {
         gui.clear();
         arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus());
-
-        if (gameWon) {
-            String winMsg = "VICTORY! Final Score: " + accumulatedScore + " (R: Restart | Q: Quit)";
-            int startX = Math.max(1, (arena.getWidth() - winMsg.length()) / 2);
-            gui.drawText(new Position(startX, arena.getHeight() / 2), winMsg, "#FFFFFF", "#008800");
-        }
-
+        state.drawOverlay(this);
         gui.refresh();
     }
+
+    public void drawBanner(String message, String fg, String bg) {
+        int startX = Math.max(1, (arena.getWidth() - message.length()) / 2);
+        gui.drawText(new Position(startX, arena.getHeight() / 2), message, fg, bg);
+    }
+
     /**
      * Runs the game.
      */
@@ -107,19 +116,7 @@ public class Game {
                     gui.close();
                     break;
                 }
-
-                if (arena.verifyGameOver() || gameWon) {
-                    if (action == GUI.ACTION.RESTART) {
-                        restartGame();
-                    }
-                    continue;
-                }
-
-                arenaController.step(action);
-
-                if (arena.isLevelCompleted()) {
-                    nextLevel();
-                }
+                state.handle(this, action);
             }
         } catch (IOException e) {
             e.printStackTrace();

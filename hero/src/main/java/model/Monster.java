@@ -17,6 +17,7 @@ public abstract class Monster extends Element {
         super(x, y);
         this.strategy = strategy;
     }
+
     /**
      * Moves the monster to the position chosen by its movement strategy.
      * @param walkable Tells whether a position can be occupied.

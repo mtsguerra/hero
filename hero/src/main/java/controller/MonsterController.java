@@ -1,7 +1,6 @@
 package controller;
 
 import model.Monster;
-import model.PatrolMonster;
 import model.Position;
 import model.arena.Arena;
 

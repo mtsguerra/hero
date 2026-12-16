@@ -35,13 +35,6 @@ public class ArenaViewer {
         heroViewer.draw(arena.getHero(), gui);
 
         drawHud(arena, gui, totalScore, timeBonus);
-
-        // end game message
-        if (arena.verifyGameOver()) {
-            drawCenterBanner(arena, gui,
-                    "GAME OVER! Score: " + totalScore + " (R: Restart | Q: Quit)",
-                    "#AA0000", "#FFFFFF");
-        }
     }
 
     /**
@@ -63,19 +56,5 @@ public class ArenaViewer {
         gui.drawText(new Position(hpText.length() + 2, 0), coinText, "#FFFFFF", "#333333");
         gui.drawText(new Position(Math.max(1, arena.getWidth() - scoreText.length() - 1), 0),
                 scoreText, "#FFFFFF", "#333333");
-    }
-
-    /**
-     * Draws a centered banner on the screen.
-     * @param arena The arena, used to find the center of the screen.
-     * @param gui The GUI to draw on.
-     * @param message The message to display in the banner.
-     * @param bgColor The background color of the banner.
-     * @param fgColor The foreground color of the banner.
-     */
-    private void drawCenterBanner(Arena arena, GUI gui, String message, String bgColor, String fgColor) {
-        int startX = Math.max(1, (arena.getWidth() - message.length()) / 2);
-        int startY = arena.getHeight() / 2;
-        gui.drawText(new Position(startX, startY), message, fgColor, bgColor);
     }
 }
