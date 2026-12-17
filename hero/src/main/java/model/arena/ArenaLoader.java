@@ -86,6 +86,7 @@ public class ArenaLoader {
                     case 'R' -> monsters.add(new RandomMonster(x, y));
                     case 'P' -> monsters.add(new PatrolMonster(x, y));
                     case 'T' -> monsters.add(new TrackingMonster(x, y, hero));
+                    case 'A' -> monsters.add(new AmbushMonster(x, y, hero));
                     default -> {}
                 }
             }

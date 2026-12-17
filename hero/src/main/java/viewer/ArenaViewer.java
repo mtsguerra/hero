@@ -31,7 +31,8 @@ public class ArenaViewer {
         gui.fillBackground(arena.getWidth(), arena.getHeight(), "#96e072");
         // arena elements
         for (Wall wall : arena.getWalls()) wallViewer.draw(wall, gui);
-        if (arena.getStairs() != null) stairsViewer.draw(arena.getStairs(), gui);        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
+        if (arena.getStairs() != null) stairsViewer.draw(arena.getStairs(), gui);
+        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
         for (Item item : arena.getItems()) itemViewer.draw(item, gui);
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
@@ -49,7 +50,7 @@ public class ArenaViewer {
     // hud on top wall.
     private void drawHud(Arena arena, GUI gui, int totalScore, int timeBonus) {
         String hpText = " HP:" + arena.getHero().getHealth() + " ";
-        String coinText ="Coins:" + arena.getCoinsCollected() + " ";
+        String coinText =" Coins:" + arena.getCoinsCollected() + " ";
         String scoreText = " Score:" + totalScore + " (TimeBonus: " + timeBonus + ") ";
 
         gui.drawText(new Position(1, 0), hpText, "#FFFFFF", "#333333");
