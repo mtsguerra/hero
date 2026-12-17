@@ -3,6 +3,8 @@ package model;
 public class Hero extends Element {
 
     private static final int MAX_HEALTH = 100;
+    public static final int POTION_HEAL = 30;
+    private int potions = 0;
     private int speed = 1;
     private int defense = 0;
     private int health = 100;
@@ -58,6 +60,26 @@ public class Hero extends Element {
         hasKey = true;
     }
 
+    public int getPotions() {
+        return potions;
+    }
+
+    public void addPotion() {
+        potions++;
+    }
+
+    public boolean isHealthFull() {
+        return health == MAX_HEALTH;
+    }
+
+    /**
+     * Drinks a stored potion, healing the hero if there is one.
+     */
+    public void usePotion() {
+        potions--;
+        heal(POTION_HEAL);
+    }
+
     /**
      * Increases the hero's attack power.
      * @param amount The attack power to add.
@@ -111,5 +133,6 @@ public class Hero extends Element {
         health = other.health;
         attackPower = other.attackPower;
         defense = other.defense;
+        potions = other.potions;
     }
 }

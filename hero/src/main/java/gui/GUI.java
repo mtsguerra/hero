@@ -4,7 +4,7 @@ import model.Position;
 import java.io.IOException;
 
 public interface GUI {
-    enum ACTION { UP, DOWN, LEFT, RIGHT, QUIT, RESTART, NONE }
+    enum ACTION { UP, DOWN, LEFT, RIGHT, HEAL, QUIT, RESTART, NONE }
 
     /**
      * Translates the next key into a game action
