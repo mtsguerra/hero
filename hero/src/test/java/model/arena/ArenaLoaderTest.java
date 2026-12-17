@@ -39,9 +39,9 @@ public class ArenaLoaderTest {
     public void testDoor() throws IOException {
         ArenaLoader loader = new ArenaLoader("levels/level1.txt");
 
-        assertNotNull(loader.getDoor());
+        assertNotNull(loader.getStairs());
         assertEquals(new model.Position(38, 10),
-                loader.getDoor().getPosition());
+                loader.getStairs().getPosition());
     }
 
     @Test
