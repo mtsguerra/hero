@@ -13,9 +13,9 @@ public abstract class Monster extends Element {
     private final int damage = DEFAULT_DAMAGE;
 
     /**
-     * Initializes a monster at the specified position.
-     * @param x The x-coordinate of the monster.
-     * @param y The y-coordinate of the monster.
+     * Generates a monster at a position.
+     * @param x The x of the monster.
+     * @param y The y of the monster.
      * @param strategy The strategy that decides how the monster moves.
      */
     public Monster(int x, int y, MovementStrategy strategy) {

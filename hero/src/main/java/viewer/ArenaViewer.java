@@ -6,6 +6,7 @@ import model.Monster;
 import model.Position;
 import model.Wall;
 import model.arena.Arena;
+import model.Item;
 
 public class ArenaViewer {
     private final HeroViewer heroViewer = new HeroViewer();
@@ -13,12 +14,13 @@ public class ArenaViewer {
     private final CoinViewer coinViewer = new CoinViewer();
     private final DoorViewer doorViewer = new DoorViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
+    private final ItemViewer itemViewer = new ItemViewer();
 
-    /**
+     /**
      * Draws the arena elements on the screen.
-     * In order: fills the background, draw the walls, door, coins, monster,
-     * and lastly the hero. Also, draws the health points, coins collected,
-     * and the score on the top wall.
+     * In order: fills the background, draws the walls, door, coins, items,
+     * monsters, and lastly the hero. Also, draws the health points, coins
+     * collected, and the score on the top wall.
      * @param arena The arena to draw.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
@@ -31,6 +33,7 @@ public class ArenaViewer {
         for (Wall wall : arena.getWalls()) wallViewer.draw(wall, gui);
         if (arena.getDoor() != null) doorViewer.draw(arena.getDoor(), gui);
         for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
+        for (Item item : arena.getItems()) itemViewer.draw(item, gui);
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
 

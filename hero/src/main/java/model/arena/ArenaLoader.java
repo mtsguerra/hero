@@ -13,11 +13,12 @@ public class ArenaLoader {
     private final int width;
     private final int height;
     private final List<Wall> walls = new ArrayList<>();
-    private final boolean[][] wallGrid;
     private final List<Coin> coins = new ArrayList<>();
-    private Door door;
+    private final List<Item> items = new ArrayList<>();
     private final List<Monster> monsters = new ArrayList<>();
+    private final boolean[][] wallGrid;
     private Hero hero;
+    private Door door;
 
     public ArenaLoader(String resourcePath) throws IOException {
         InputStream stream = getClass().getClassLoader().getResourceAsStream(resourcePath);
@@ -48,7 +49,7 @@ public class ArenaLoader {
      *
      * 1. Start by finding the hero position (necessary for TrackingMonster),
      * in case there is no 'H' in the map, define a default position.
-     * 2. Populate all elements (walls, monsters, coins [for now]).
+     * 2. Populate all elements (walls, coins, items, monsters, door).
      *
      * @param lines the lines to parse
      */
@@ -77,8 +78,11 @@ public class ArenaLoader {
                         walls.add(new Wall(x, y));
                         wallGrid[x][y] = true;
                     }
+                    case '\u2665' -> items.add(new HealthPotion(x, y));
+                    case '\u2020' -> items.add(new Weapon(x, y));
+                    case '\u03A6' -> items.add(new Armor(x, y));
                     case 'O' -> coins.add(new Coin(x, y));
-                    case 'D' -> this.door = new Door(x, y);
+                    case '\u2261' -> this.door = new Door(x, y);
                     case 'R' -> monsters.add(new RandomMonster(x, y));
                     case 'P' -> monsters.add(new PatrolMonster(x, y));
                     case 'T' -> monsters.add(new TrackingMonster(x, y, hero));
@@ -91,24 +95,35 @@ public class ArenaLoader {
     public int getWidth() {
         return width;
     }
+
     public int getHeight() {
         return height;
     }
+
     public Hero getHero() {
         return hero;
     }
+
     public List<Wall> getWalls() {
         return walls;
     }
+
     public boolean[][] getWallGrid() {
         return wallGrid;
     }
+
     public List<Coin> getCoins() {
         return coins;
     }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
     public List<Monster> getMonsters() {
         return monsters;
     }
+
     public Door getDoor() {
         return door;
     }

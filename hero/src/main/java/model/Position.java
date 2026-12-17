@@ -6,9 +6,9 @@ public class Position {
     private int y;
 
     /**
-     * Initializes a position with the specified x and y coordinates.
-     * @param x The x-coordinate of the position.
-     * @param y The y-coordinate of the position.
+     * Generates a position with the x and y given.
+     * @param x The x of the position.
+     * @param y The y of the position.
      */
     public Position(int x, int y){
         this.x = x;
@@ -41,5 +41,4 @@ public class Position {
         Position p = (Position) o;
         return x == p.getX() && y == p.getY();
     }
-
 }

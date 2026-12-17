@@ -3,9 +3,9 @@ package model;
 public class Coin extends Element {
 
     /**
-     * Initializes a coin at the specified position.
-     * @param x The x-coordinate of the coin.
-     * @param y The y-coordinate of the coin.
+     * Generates a coin at a position.
+     * @param x The x of the coin.
+     * @param y The y of the coin.
      */
     public Coin(int x, int y){
         super(x,y);

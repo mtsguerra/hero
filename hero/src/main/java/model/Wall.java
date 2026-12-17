@@ -3,9 +3,9 @@ package model;
 public class Wall extends Element {
 
     /**
-     * Initializes a wall at the specified position.
-     * @param x The x-coordinate of the wall.
-     * @param y The y-coordinate of the wall.
+     * Generates a wall at a position.
+     * @param x The x of the wall.
+     * @param y The y of the wall.
      */
     public Wall(int x, int y) {
         super(x,y);

@@ -23,7 +23,7 @@ public class MonsterViewer implements ElementViewer<Monster> {
         String color = switch (monster) {
             case PatrolMonster p -> "#0000FF";
             case RandomMonster r -> "#800080";
-            case TrackingMonster t -> "#FF8800";
+            case TrackingMonster t -> "#C84B00";
             default -> "#000000";
         };
         gui.drawCharacter(monster.getPosition(), c, color);

@@ -11,6 +11,6 @@ public class HeroViewer implements ElementViewer<Hero> {
      */
     @Override
     public void draw(Hero hero, GUI gui) {
-        gui.drawCharacter(hero.getPosition(), 'X', "#04471c");
+        gui.drawCharacter(hero.getPosition(), '@', "#000000");
     }
 }
