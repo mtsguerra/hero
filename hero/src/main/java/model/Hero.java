@@ -92,4 +92,15 @@ public class Hero extends Element {
     public void heal(int amount) {
         health = Math.min(MAX_HEALTH, health + amount);
     }
+
+    /**
+     * Copies health, attack power and defense from another hero,
+     * used to carry the stats over to the next level.
+     * @param other The hero to copy from.
+     */
+    public void copyStatsFrom(Hero other) {
+        health = other.health;
+        attackPower = other.attackPower;
+        defense = other.defense;
+    }
 }
