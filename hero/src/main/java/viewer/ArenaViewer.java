@@ -53,12 +53,12 @@ public class ArenaViewer {
     private void drawHud(Arena arena, GUI gui, int totalScore, int timeBonus) {
         Hero hero = arena.getHero();
         int y = arena.getHeight();
-        drawHudRow(gui, arena, y, " HP:" + hero.getHealth() + "  ATK:" + hero.getAttackPower()
-                + "  DEF:" + hero.getDefense() + "  Coins:" + arena.getCoinsCollected()
-                + (hero.hasKey() ? "  Key" : ""));
+        drawHudRow(gui, arena, y, " HP:" + hero.getHealth() + " ATK:" + hero.getAttackPower()
+                + " DEF:" + hero.getDefense() + " Coins:" + arena.getCoinsCollected()
+                + " Pot:" + hero.getPotions() + (hero.hasKey() ? " Key" : ""));
         drawHudRow(gui, arena, y + 1, " Score:" + totalScore + "  Bonus:" + timeBonus);
         String message = arena.getMessages().isEmpty()
-                ? " Arrows:move/attack R:restart Q:quit"
+                ? " Arrows:move H:potion R:restart Q:quit"
                 : " " + String.join(" ", arena.getMessages());
         drawHudRow(gui, arena, y + 2, message);
     }

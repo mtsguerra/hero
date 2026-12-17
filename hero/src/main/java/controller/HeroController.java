@@ -6,6 +6,7 @@ import model.Position;
 import model.arena.Arena;
 import model.Monster;
 import model.Item;
+import model.Hero;
 
 public class HeroController {
     private final Arena arena;
@@ -22,6 +23,10 @@ public class HeroController {
      * @return True if the hero moved or attacked, false otherwise.
      */
     public boolean processAction(GUI.ACTION action) {
+        if (action == GUI.ACTION.HEAL) {
+            arena.clearMessages();
+            return drinkPotion();
+        }
         Position position = switch (action) {
             case UP -> arena.getHero().moveUp();
             case DOWN -> arena.getHero().moveDown();
@@ -70,6 +75,26 @@ public class HeroController {
                 break; // no other item will be at the same position
             }
         }
+    }
+
+    /**
+     * Drinks a stored potion. Nothing happens, and no turn is spent, if the
+     * hero has no potions or is already at full health.
+     * @return True if a potion was drunk, false otherwise.
+     */
+    private boolean drinkPotion() {
+        Hero hero = arena.getHero();
+        if (hero.getPotions() == 0) {
+            arena.addMessage("No potions");
+            return false;
+        }
+        if (hero.isHealthFull()) {
+            arena.addMessage("Health is full");
+            return false;
+        }
+        hero.usePotion();
+        arena.addMessage("Potion: +" + Hero.POTION_HEAL + " HP");
+        return true;
     }
 
     /**
