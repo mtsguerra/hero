@@ -76,10 +76,29 @@ public class Game {
                 + getCurrentTimeBonus();
     }
 
-    public void setState(State state) { this.state = state; }
-    public ArenaController getArenaController() { return arenaController; }
-    public Arena getArena() { return arena; }
-    public int getAccumulatedScore() { return accumulatedScore; }
+    public int getCurrentLevel() {
+        return currentLevelIndex + 1;
+    }
+
+    public int getLevelCount() {
+        return levelFiles.size();
+    }
+
+    public void setState(State state) {
+        this.state = state;
+    }
+
+    public ArenaController getArenaController() {
+        return arenaController;
+    }
+
+    public Arena getArena() {
+        return arena;
+    }
+
+    public int getAccumulatedScore() {
+        return accumulatedScore;
+    }
 
     public void nextLevel() {
         // Bank the current level's score plus bonuses into the persistent bank

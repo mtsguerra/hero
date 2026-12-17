@@ -3,6 +3,8 @@ package state;
 import game.Game;
 import gui.GUI;
 
+import java.util.List;
+
 public class GameOverState implements State {
     @Override
     public void handle(Game game, GUI.ACTION action) {
@@ -11,8 +13,10 @@ public class GameOverState implements State {
 
     @Override
     public void drawOverlay(Game game) {
-        game.drawBanner("GAME OVER! Score: " + game.getTotalCurrentScore()
-                + " (R: Restart | Q: Quit)", "#FFFFFF", "#AA0000");
+        EndScreen.draw(game, "G A M E   O V E R", "#2B0A0A", "#FF5252", List.of(
+                "You died on level " + game.getCurrentLevel() + "/" + game.getLevelCount(),
+                "",
+                "Score: " + game.getTotalCurrentScore()));
     }
 
     @Override

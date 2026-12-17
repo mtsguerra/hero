@@ -31,10 +31,11 @@ public class ArenaViewer {
     public void draw(Arena arena, GUI gui, int totalScore, int timeBonus) {
         // background
         gui.fillBackground(arena.getWidth(), arena.getHeight(), "#96e072");
+        gui.fillBackground(arena.getWidth(), arena.getHeight(), "#96e072");
+        drawGrass(arena, gui);
         // arena elements
         for (Wall wall : arena.getWalls()) wallViewer.draw(wall, gui);
-        if (arena.getStairs() != null) stairsViewer.draw(arena.getStairs(), gui);
-        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
+        if (arena.getStairs() != null) stairsViewer.draw(arena.getStairs(), gui, arena.getHero().hasKey());        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
         for (Item item : arena.getItems()) itemViewer.draw(item, gui);
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
@@ -61,6 +62,23 @@ public class ArenaViewer {
                 ? " Arrows:move H:potion R:restart Q:quit"
                 : " " + String.join(" ", arena.getMessages());
         drawHudRow(gui, arena, y + 2, message);
+    }
+
+    /**
+     * Scatters tufts of grass over the ground. They are only decoration: the
+     * position comes from a fixed formula, so they never move, and everything
+     * drawn afterwards covers them.
+     * @param arena The arena, used for its size.
+     * @param gui The GUI to draw on.
+     */
+    private void drawGrass(Arena arena, GUI gui) {
+        for (int y = 1; y < arena.getHeight() - 1; y++) {
+            for (int x = 1; x < arena.getWidth() - 1; x++) {
+                if (Math.floorMod((x * 83492791) ^ (y * 41852203), 11) == 0) {
+                    gui.drawCharacter(new Position(x, y), '"', "#6FBF4A");
+                }
+            }
+        }
     }
 
     /**
