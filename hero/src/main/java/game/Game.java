@@ -7,6 +7,7 @@ import model.Position;
 import model.arena.Arena;
 import state.*;
 import viewer.ArenaViewer;
+import model.Hero;
 
 import java.io.IOException;
 import java.util.List;
@@ -23,8 +24,7 @@ public class Game {
             "levels/level4.txt",
             "levels/level5.txt");    private int currentLevelIndex = 0;
     private State state = new PlayingState();
-    private int heroHealth = 100;
-
+    private Hero carriedHero;
     //scoring fields
     private int accumulatedScore = 0;
     private long levelStartTimeMs;
@@ -36,9 +36,14 @@ public class Game {
      */
     public Game() throws IOException {
         loadCurrentLevel();
-        this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight() + ArenaViewer.HUD_ROWS);    }
+        this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight() + ArenaViewer.HUD_ROWS);
+    }
+
     private void loadCurrentLevel() {
-        this.arena = new Arena(levelFiles.get(currentLevelIndex), this.heroHealth);
+        this.arena = new Arena(levelFiles.get(currentLevelIndex));
+        if (carriedHero != null) {
+            arena.getHero().copyStatsFrom(carriedHero);
+        }
         this.arenaController = new ArenaController(arena);
         this.levelStartTimeMs = System.currentTimeMillis();
     }
@@ -46,7 +51,7 @@ public class Game {
     public void restartGame() {
         this.currentLevelIndex = 0;
         this.accumulatedScore = 0;
-        this.heroHealth = 100;
+        this.carriedHero = null;
         this.state = new PlayingState();
         loadCurrentLevel();
     }
@@ -82,7 +87,8 @@ public class Game {
                 + 500
                 + (arena.getHero().getHealth() * 5);
 
-        heroHealth = Math.min(arena.getHero().getHealth() + 10, 100);
+        carriedHero = arena.getHero();
+        carriedHero.heal(10);
         currentLevelIndex++;
         if (currentLevelIndex < levelFiles.size()) {
             loadCurrentLevel();
