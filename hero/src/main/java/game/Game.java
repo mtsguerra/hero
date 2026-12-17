@@ -45,6 +45,7 @@ public class Game {
             arena.getHero().copyStatsFrom(carriedHero);
         }
         this.arenaController = new ArenaController(arena);
+        arena.addMessage("Level " + getCurrentLevel() + "/" + getLevelCount() + ": find the key");
     }
 
     public void restartGame() {
