@@ -11,6 +11,6 @@ public class WallViewer implements ElementViewer<Wall> {
      */
     @Override
     public void draw(Wall wall, GUI gui) {
-        gui.drawCharacter(wall.getPosition(), '#', "#582f0e");
+        gui.drawCharacter(wall.getPosition(), '\u2663', "#14521C");
     }
 }
