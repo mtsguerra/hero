@@ -147,7 +147,8 @@ public class Game {
         gui.clear();
         int last = palettes.size() - 1;
         arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus(),
-                palettes.get(Math.min(currentLevelIndex, last)));
+                palettes.get(Math.min(currentLevelIndex, last)),
+                "Lv " + getCurrentLevel() + "/" + getLevelCount());
         state.drawOverlay(this);
         gui.refresh();
     }

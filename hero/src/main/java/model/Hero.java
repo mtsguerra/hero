@@ -41,6 +41,13 @@ public class Hero extends Element {
         return health;
     }
 
+    /**
+     * Gets the maximum health the hero can have.
+     * @return The maximum health.
+     */
+    public int getMaxHealth() {
+        return MAX_HEALTH;
+    }
     public void decreaseHealth(int damage){
         this.health = Math.max(0, this.health - damage);
     }
