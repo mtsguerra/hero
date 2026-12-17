@@ -21,7 +21,7 @@ public class Arena {
     private int monstersKilled = 0;
 
     /**
-     * Initializes an arena from a map resource file.
+     * Generates an arena from a map resource file.
      * @param mapResourcePath The path to the map resource file.
      */
     public Arena(String mapResourcePath) {
@@ -125,10 +125,6 @@ public class Arena {
 
     public void setLevelCompleted(boolean levelCompleted) {
         this.levelCompleted = levelCompleted;
-    }
-
-    public void incrementMonstersKilled() {
-        this.monstersKilled++;
     }
 
     public boolean verifyGameOver(){

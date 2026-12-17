@@ -20,7 +20,6 @@ public class ArenaLoader {
     private Hero hero;
     private Door door;
 
-
     public ArenaLoader(String resourcePath) throws IOException {
         InputStream stream = getClass().getClassLoader().getResourceAsStream(resourcePath);
         if (stream == null) {
@@ -50,7 +49,7 @@ public class ArenaLoader {
      *
      * 1. Start by finding the hero position (necessary for TrackingMonster),
      * in case there is no 'H' in the map, define a default position.
-     * 2. Populate all elements (walls, monsters, coins [for now]).
+     * 2. Populate all elements (walls, coins, items, monsters, door).
      *
      * @param lines the lines to parse
      */
@@ -79,9 +78,11 @@ public class ArenaLoader {
                         walls.add(new Wall(x, y));
                         wallGrid[x][y] = true;
                     }
-                    case '!' -> items.add(new HealthPotion(x, y));
+                    case '\u2665' -> items.add(new HealthPotion(x, y));
+                    case '\u2020' -> items.add(new Weapon(x, y));
+                    case '\u03A6' -> items.add(new Armor(x, y));
                     case 'O' -> coins.add(new Coin(x, y));
-                    case 'D' -> this.door = new Door(x, y);
+                    case '\u2261' -> this.door = new Door(x, y);
                     case 'R' -> monsters.add(new RandomMonster(x, y));
                     case 'P' -> monsters.add(new PatrolMonster(x, y));
                     case 'T' -> monsters.add(new TrackingMonster(x, y, hero));

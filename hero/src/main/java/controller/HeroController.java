@@ -15,11 +15,11 @@ public class HeroController {
     }
 
     /**
-     * Moves the hero.
-     * Retrieves coins at the new position and checks if it reached the door
-     * (when opened).
+     * Moves the hero or, if there is a monster in the target position, attacks it.
+     * After moving, retrieves coins and items at the new position and checks if
+     * it reached the door (when opened).
      * @param action The action to process.
-     * @return True if the hero moved, false otherwise.
+     * @return True if the hero moved or attacked, false otherwise.
      */
     public boolean processAction(GUI.ACTION action) {
         Position position = switch (action) {
@@ -61,7 +61,7 @@ public class HeroController {
     }
 
     /**
-     * Picks the item at the hero's position.
+     * Applies the effect of the item at the hero's position and removes it from the arena.
      */
     private void pickUpItem() {
         for (Item item : arena.getItems()) {

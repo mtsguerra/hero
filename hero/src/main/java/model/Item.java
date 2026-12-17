@@ -11,7 +11,7 @@ public abstract class Item extends Element {
     }
 
     /**
-     * Make the item works in the hero.
+     * Applies the effect of the item to the hero.
      * @param hero The hero.
      */
     public abstract void applyTo(Hero hero);

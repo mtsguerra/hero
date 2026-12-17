@@ -16,11 +16,11 @@ public class ArenaViewer {
     private final MonsterViewer monsterViewer = new MonsterViewer();
     private final ItemViewer itemViewer = new ItemViewer();
 
-    /**
+     /**
      * Draws the arena elements on the screen.
-     * In order: fills the background, draw the walls, door, coins, monster,
-     * and lastly the hero. Also, draws the health points, coins collected,
-     * and the score on the top wall.
+     * In order: fills the background, draws the walls, door, coins, items,
+     * monsters, and lastly the hero. Also, draws the health points, coins
+     * collected, and the score on the top wall.
      * @param arena The arena to draw.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
