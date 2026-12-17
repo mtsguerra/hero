@@ -3,10 +3,13 @@ package model;
 public class Hero extends Element {
 
     private static final int MAX_HEALTH = 100;
+    public static final int POTION_HEAL = 30;
+    private int potions = 0;
     private int speed = 1;
     private int defense = 0;
     private int health = 100;
     private int attackPower = 10;
+    private boolean hasKey = false;
 
     /**
      * Generates the hero at a position.
@@ -49,6 +52,34 @@ public class Hero extends Element {
         return attackPower;
     }
 
+    public boolean hasKey() {
+        return hasKey;
+    }
+
+    public void giveKey() {
+        hasKey = true;
+    }
+
+    public int getPotions() {
+        return potions;
+    }
+
+    public void addPotion() {
+        potions++;
+    }
+
+    public boolean isHealthFull() {
+        return health == MAX_HEALTH;
+    }
+
+    /**
+     * Drinks a stored potion, healing the hero if there is one.
+     */
+    public void usePotion() {
+        potions--;
+        heal(POTION_HEAL);
+    }
+
     /**
      * Increases the hero's attack power.
      * @param amount The attack power to add.
@@ -65,13 +96,20 @@ public class Hero extends Element {
         defense += amount;
     }
 
+    public int getDefense() {
+        return defense;
+    }
+
     /**
      * Receives a hit from a monster, reduced by the hero's defense.
      * A hit always deals at least 1 damage.
      * @param damage The damage of the attack before the defense.
+     * @return The damage the hero actually took.
      */
-    public void receiveHit(int damage) {
-        decreaseHealth(Math.max(1, damage - defense));
+    public int receiveHit(int damage) {
+        int taken = Math.max(1, damage - defense);
+        decreaseHealth(taken);
+        return taken;
     }
 
     public void setHealth(int health) {
@@ -84,5 +122,17 @@ public class Hero extends Element {
      */
     public void heal(int amount) {
         health = Math.min(MAX_HEALTH, health + amount);
+    }
+
+    /**
+     * Copies health, attack power and defense from another hero,
+     * used to carry the stats over to the next level.
+     * @param other The hero to copy from.
+     */
+    public void copyStatsFrom(Hero other) {
+        health = other.health;
+        attackPower = other.attackPower;
+        defense = other.defense;
+        potions = other.potions;
     }
 }

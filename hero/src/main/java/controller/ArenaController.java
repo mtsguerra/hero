@@ -4,10 +4,12 @@ import gui.GUI;
 import model.arena.Arena;
 
 public class ArenaController {
+    private final Arena arena;
     private final HeroController heroController;
     private final MonsterController monsterController;
 
     public ArenaController(Arena arena) {
+        this.arena = arena;
         this.heroController = new HeroController(arena);
         this.monsterController = new MonsterController(arena);
     }
@@ -20,6 +22,7 @@ public class ArenaController {
      */
     public void step(GUI.ACTION action) {
         if (heroController.processAction(action)) {
+            arena.incrementTurns();
             monsterController.moveMonsters();
             monsterController.checkCollisions();
         }

@@ -1,7 +1,6 @@
 package model;
 
 public class HealthPotion extends Item {
-    private static final int HEAL_AMOUNT = 30;
 
     /**
      * Generates a health potion at a position.
@@ -14,6 +13,10 @@ public class HealthPotion extends Item {
 
     @Override
     public void applyTo(Hero hero) {
-        hero.heal(HEAL_AMOUNT);
+        hero.addPotion();
+    }
+
+    @Override public String getPickupMessage() {
+        return "Potion stored (H to drink)";
     }
 }

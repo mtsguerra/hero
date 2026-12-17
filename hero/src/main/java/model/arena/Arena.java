@@ -3,6 +3,7 @@ package model.arena;
 import model.*;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class Arena {
 
@@ -15,10 +16,12 @@ public class Arena {
     private final List<Item> items;
     private final List<Monster> monsters;
     private final Stairs stairs;
+    private final List<String> messages = new ArrayList<>();
 
     private boolean levelCompleted;
     private int coinsCollected = 0;
     private int monstersKilled = 0;
+    private int turns = 0;
 
     /**
      * Generates an arena from a map resource file.
@@ -123,6 +126,21 @@ public class Arena {
         coinsCollected++;
     }
 
+    /**
+     * Counts one more turn spent by the hero.
+     */
+    public void incrementTurns() {
+        turns++;
+    }
+
+    /**
+     * Gets the number of turns the hero has spent in this level.
+     * @return The number of turns.
+     */
+    public int getTurns() {
+        return turns;
+    }
+
     public void setLevelCompleted(boolean levelCompleted) {
         this.levelCompleted = levelCompleted;
     }
@@ -133,5 +151,17 @@ public class Arena {
 
     public boolean isLevelCompleted() {
         return levelCompleted;
+    }
+
+    public void addMessage(String message) {
+        messages.add(message);
+    }
+
+    public void clearMessages() {
+        messages.clear();
+    }
+
+    public List<String> getMessages() {
+        return messages;
     }
 }

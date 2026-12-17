@@ -8,6 +8,7 @@ import java.io.InputStreamReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.charset.StandardCharsets;
 
 public class ArenaLoader {
     private final int width;
@@ -29,7 +30,8 @@ public class ArenaLoader {
         // preferred over char[][], for it will be easier to access and final
         // (just initiate the arena)
         List<String> lines = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream))) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             String line = reader.readLine();
             while (line!= null) {
                 lines.add(line);
@@ -81,8 +83,9 @@ public class ArenaLoader {
                     case '\u2665' -> items.add(new HealthPotion(x, y));
                     case '\u2020' -> items.add(new Weapon(x, y));
                     case '\u03A6' -> items.add(new Armor(x, y));
-                    case 'O' -> coins.add(new Coin(x, y));
+                    case '\u2666' -> items.add(new Key(x, y));
                     case '\u2261' -> this.stairs = new Stairs(x, y);
+                    case 'O' -> coins.add(new Coin(x, y));
                     case 'R' -> monsters.add(new RandomMonster(x, y));
                     case 'P' -> monsters.add(new PatrolMonster(x, y));
                     case 'T' -> monsters.add(new TrackingMonster(x, y, hero));

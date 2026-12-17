@@ -6,6 +6,7 @@ import model.Position;
 import model.arena.Arena;
 import model.Monster;
 import model.Item;
+import model.Hero;
 
 public class HeroController {
     private final Arena arena;
@@ -22,6 +23,10 @@ public class HeroController {
      * @return True if the hero moved or attacked, false otherwise.
      */
     public boolean processAction(GUI.ACTION action) {
+        if (action == GUI.ACTION.HEAL) {
+            arena.clearMessages();
+            return drinkPotion();
+        }
         Position position = switch (action) {
             case UP -> arena.getHero().moveUp();
             case DOWN -> arena.getHero().moveDown();
@@ -30,6 +35,7 @@ public class HeroController {
             default -> null;
         };
         if (position == null) return false;
+        arena.clearMessages();   // a new turn starts, forget the old messages
 
         Monster target = arena.getMonsterAt(position);
         if (target != null) {
@@ -64,10 +70,31 @@ public class HeroController {
         for (Item item : arena.getItems()) {
             if (item.getPosition().equals(arena.getHero().getPosition())) {
                 item.applyTo(arena.getHero());
+                arena.addMessage(item.getPickupMessage());
                 arena.removeItem(item);
                 break; // no other item will be at the same position
             }
         }
+    }
+
+    /**
+     * Drinks a stored potion. Nothing happens, and no turn is spent, if the
+     * hero has no potions or is already at full health.
+     * @return True if a potion was drunk, false otherwise.
+     */
+    private boolean drinkPotion() {
+        Hero hero = arena.getHero();
+        if (hero.getPotions() == 0) {
+            arena.addMessage("No potions");
+            return false;
+        }
+        if (hero.isHealthFull()) {
+            arena.addMessage("Health is full");
+            return false;
+        }
+        hero.usePotion();
+        arena.addMessage("Potion: +" + Hero.POTION_HEAL + " HP");
+        return true;
     }
 
     /**
@@ -76,13 +103,22 @@ public class HeroController {
      */
     private void attack(Monster monster) {
         monster.takeDamage(arena.getHero().getAttackPower());
-        if (monster.isDead()) arena.killMonster(monster);
+        if (monster.isDead()) {
+            arena.killMonster(monster);
+            arena.addMessage("You killed it!");
+        } else {
+            arena.addMessage("You hit it (" + monster.getHealth() + " left)");
+        }
     }
 
     private void verifyStairsCollision() {
         if (arena.getStairs() != null &&
                 arena.getStairs().getPosition().equals(arena.getHero().getPosition())) {
-            arena.setLevelCompleted(true);
+            if (arena.getHero().hasKey()) {
+                arena.setLevelCompleted(true);
+            } else {
+                arena.addMessage("Locked! Find the key");
+            }
         }
     }
 }

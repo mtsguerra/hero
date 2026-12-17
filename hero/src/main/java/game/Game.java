@@ -7,6 +7,7 @@ import model.Position;
 import model.arena.Arena;
 import state.*;
 import viewer.ArenaViewer;
+import model.Hero;
 
 import java.io.IOException;
 import java.util.List;
@@ -16,44 +17,53 @@ public class Game {
     private final ArenaViewer arenaViewer = new ArenaViewer();
     private ArenaController arenaController;
     private Arena arena;
-    private final List<String> levelFiles = List.of("levels/level1.txt", "levels/level2.txt");
+    private final List<String> levelFiles = List.of(
+            "levels/level1.txt",
+            "levels/level2.txt",
+            "levels/level3.txt",
+            "levels/level4.txt",
+            "levels/level5.txt");
     private int currentLevelIndex = 0;
     private State state = new PlayingState();
-    private int heroHealth = 100;
-
+    private Hero carriedHero;
     //scoring fields
     private int accumulatedScore = 0;
-    private long levelStartTimeMs;
-    private static final int INITIAL_TIME_BONUS = 1000;
-    private static final int TIME_PENALTY_PER_SEC = 10;
+    private static final int INITIAL_BONUS = 1000;
+    private static final int PENALTY_PER_TURN = 5;
 
     /**
      * Starts the game.
      */
     public Game() throws IOException {
         loadCurrentLevel();
-        this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight());
+        this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight() + ArenaViewer.HUD_ROWS);
     }
+
     private void loadCurrentLevel() {
-        this.arena = new Arena(levelFiles.get(currentLevelIndex), this.heroHealth);
+        this.arena = new Arena(levelFiles.get(currentLevelIndex));
+        if (carriedHero != null) {
+            arena.getHero().copyStatsFrom(carriedHero);
+        }
         this.arenaController = new ArenaController(arena);
-        this.levelStartTimeMs = System.currentTimeMillis();
     }
 
     public void restartGame() {
         this.currentLevelIndex = 0;
         this.accumulatedScore = 0;
-        this.heroHealth = 100;
+        this.carriedHero = null;
         this.state = new PlayingState();
         loadCurrentLevel();
     }
 
+    /**
+     * Gets the bonus of the current level, which shrinks with every turn spent.
+     * @return The current bonus, never below zero.
+     */
     private int getCurrentTimeBonus() {
         if (state.isFinished()) {
             return 0;
         }
-        long elapsedSeconds = (System.currentTimeMillis() - levelStartTimeMs) / 1000;
-        return (int) Math.max(0, INITIAL_TIME_BONUS - (elapsedSeconds * TIME_PENALTY_PER_SEC));
+        return Math.max(0, INITIAL_BONUS - arena.getTurns() * PENALTY_PER_TURN);
     }
 
     public int getTotalCurrentScore() {
@@ -79,7 +89,8 @@ public class Game {
                 + 500
                 + (arena.getHero().getHealth() * 5);
 
-        heroHealth = Math.min(arena.getHero().getHealth() + 10, 100);
+        carriedHero = arena.getHero();
+        carriedHero.heal(10);
         currentLevelIndex++;
         if (currentLevelIndex < levelFiles.size()) {
             loadCurrentLevel();

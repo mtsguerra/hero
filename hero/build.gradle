@@ -38,7 +38,7 @@ test {
 
 pitest {
     junit5PluginVersion = '1.2.3'
-    targetClasses = ['model.*', 'arena.*'] // Classes under mutation test
+    targetClasses = ['model.*']
 }
 
 jacocoTestReport {

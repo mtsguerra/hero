@@ -44,8 +44,9 @@ public class LanternaGUI implements GUI {
         if (key.getKeyType() == KeyType.EOF) return ACTION.QUIT;
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
-            if (c == 'q') return ACTION.QUIT;
+            if (c == 'q' || c == 'Q') return ACTION.QUIT;
             if (c == 'r' || c == 'R') return ACTION.RESTART;
+            if (c == 'h' || c == 'H') return ACTION.HEAL;
             return ACTION.NONE;
         }
         return switch (key.getKeyType()) {
