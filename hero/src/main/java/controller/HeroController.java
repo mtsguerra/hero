@@ -17,7 +17,7 @@ public class HeroController {
     /**
      * Moves the hero or, if there is a monster in the target position, attacks it.
      * After moving, retrieves coins and items at the new position and checks if
-     * it reached the door (when opened).
+     * it reached the stairs.
      * @param action The action to process.
      * @return True if the hero moved or attacked, false otherwise.
      */
@@ -41,7 +41,7 @@ public class HeroController {
         arena.getHero().setPosition(position);
         retrieveCoins();
         pickUpItem();
-        verifyDoorCollision();
+        verifyStairsCollision();
         return true;
     }
 
@@ -54,9 +54,6 @@ public class HeroController {
                 arena.collectCoin(coin);
                 break; // no other coin will be at the same position
             }
-        }
-        if (arena.getCoinsCollected() >= 5 && arena.getDoor() != null) {
-            arena.getDoor().setOpen(true);
         }
     }
 
@@ -82,9 +79,9 @@ public class HeroController {
         if (monster.isDead()) arena.killMonster(monster);
     }
 
-    private void verifyDoorCollision() {
-        if (arena.getDoor() != null && arena.getDoor().isOpen() &&
-                arena.getDoor().getPosition().equals(arena.getHero().getPosition())) {
+    private void verifyStairsCollision() {
+        if (arena.getStairs() != null &&
+                arena.getStairs().getPosition().equals(arena.getHero().getPosition())) {
             arena.setLevelCompleted(true);
         }
     }

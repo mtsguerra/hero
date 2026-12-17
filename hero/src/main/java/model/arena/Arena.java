@@ -14,7 +14,7 @@ public class Arena {
     private final List<Coin> coins;
     private final List<Item> items;
     private final List<Monster> monsters;
-    private final Door door;
+    private final Stairs stairs;
 
     private boolean levelCompleted;
     private int coinsCollected = 0;
@@ -41,7 +41,7 @@ public class Arena {
             this.coins = loader.getCoins();
             this.items = loader.getItems();
             this.monsters = loader.getMonsters();
-            this.door = loader.getDoor();
+            this.stairs = loader.getStairs();
         } catch (Exception e) {
             throw new RuntimeException("Error loading map: " + mapResourcePath, e);
         }
@@ -59,8 +59,8 @@ public class Arena {
         return monsters;
     }
 
-    public Door getDoor() {
-        return door;
+    public Stairs getStairs() {
+        return stairs;
     }
 
     public int getWidth() {
