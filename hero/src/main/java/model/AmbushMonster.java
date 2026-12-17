@@ -8,7 +8,6 @@ public class AmbushMonster extends Monster {
 
     private final AmbushMovement movement;
 
-
     /**
      * Generates an ambush monster at a position.
      * @param x The x of the monster.
@@ -24,6 +23,10 @@ public class AmbushMonster extends Monster {
         this.movement = movement;
     }
 
+    /**
+     * Checks if the monster has revealed itself to the hero.
+     * @return True if it is already chasing the hero, false otherwise.
+     */
     public boolean isRevealed() {
         return movement.isRevealed();
     }

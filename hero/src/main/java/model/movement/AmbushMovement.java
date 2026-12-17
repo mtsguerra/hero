@@ -13,10 +13,18 @@ public class AmbushMovement implements MovementStrategy {
     // stays inactive until the hero is seen
     private MovementStrategy tracking;
 
+    /**
+     * Generates an ambush movement that patrols until it sees the hero.
+     * @param hero The hero to look for and then chase.
+     */
     public AmbushMovement(Hero hero) {
         this.hero = hero;
     }
 
+    /**
+     * Checks if the movement has already seen the hero and switched to tracking.
+     * @return True if the hero was seen, false otherwise.
+     */
     public boolean isRevealed() {
         return tracking != null;
     }

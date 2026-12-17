@@ -21,6 +21,7 @@ public class Arena {
     private boolean levelCompleted;
     private int coinsCollected = 0;
     private int monstersKilled = 0;
+    private int turns = 0;
 
     /**
      * Generates an arena from a map resource file.
@@ -123,6 +124,21 @@ public class Arena {
     public void collectCoin(Coin coin) {
         coins.remove(coin);
         coinsCollected++;
+    }
+
+    /**
+     * Counts one more turn spent by the hero.
+     */
+    public void incrementTurns() {
+        turns++;
+    }
+
+    /**
+     * Gets the number of turns the hero has spent in this level.
+     * @return The number of turns.
+     */
+    public int getTurns() {
+        return turns;
     }
 
     public void setLevelCompleted(boolean levelCompleted) {

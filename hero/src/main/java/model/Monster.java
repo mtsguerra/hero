@@ -46,10 +46,13 @@ public abstract class Monster extends Element {
         return damage;
     }
 
+    /**
+     * Gets the monster's remaining health.
+     * @return The health of the monster.
+     */
     public int getHealth() {
         return health;
     }
-
 
     /**
      * Decreases the monster's health, never below zero.
