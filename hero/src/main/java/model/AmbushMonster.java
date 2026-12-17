@@ -3,7 +3,11 @@ package model;
 import model.movement.AmbushMovement;
 
 public class AmbushMonster extends Monster {
+    private static final int HEALTH = 30;
+    private static final int DAMAGE = 15;
+
     private final AmbushMovement movement;
+
 
     /**
      * Generates an ambush monster at a position.
@@ -16,7 +20,7 @@ public class AmbushMonster extends Monster {
     }
 
     private AmbushMonster(int x, int y, AmbushMovement movement) {
-        super(x, y, movement);
+        super(x, y, movement, HEALTH, DAMAGE);
         this.movement = movement;
     }
 
