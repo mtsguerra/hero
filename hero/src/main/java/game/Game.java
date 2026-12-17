@@ -14,6 +14,8 @@ import java.util.List;
 
 public class Game {
     private GUI gui;
+    private static final int INITIAL_BONUS = 1000;
+    private static final int PENALTY_PER_TURN = 5;
     private final ArenaViewer arenaViewer = new ArenaViewer();
     private ArenaController arenaController;
     private Arena arena;
@@ -24,12 +26,10 @@ public class Game {
             "levels/level4.txt",
             "levels/level5.txt");
     private int currentLevelIndex = 0;
-    private State state = new PlayingState();
     private Hero carriedHero;
+    private State state = new MenuState();
     //scoring fields
     private int accumulatedScore = 0;
-    private static final int INITIAL_BONUS = 1000;
-    private static final int PENALTY_PER_TURN = 5;
 
     /**
      * Starts the game.
@@ -113,6 +113,34 @@ public class Game {
     public void drawBanner(String message, String fg, String bg) {
         int startX = Math.max(1, (arena.getWidth() - message.length()) / 2);
         gui.drawText(new Position(startX, arena.getHeight() / 2), message, fg, bg);
+    }
+
+    public int getScreenWidth() {
+        return arena.getWidth();
+    }
+
+    public int getScreenHeight() {
+        return arena.getHeight() + ArenaViewer.HUD_ROWS;
+    }
+
+    /**
+     * Fills the whole window with a background colour.
+     * @param bg The colour of the background.
+     */
+    public void fillScreen(String bg) {
+        gui.fillBackground(getScreenWidth(), getScreenHeight(), bg);
+    }
+
+    /**
+     * Writes a text at a position of the window.
+     * @param x The column where the text starts.
+     * @param y The row of the text.
+     * @param text The text to write.
+     * @param fg The colour of the text.
+     * @param bg The colour behind the text.
+     */
+    public void drawAt(int x, int y, String text, String fg, String bg) {
+        gui.drawText(new Position(x, y), text, fg, bg);
     }
 
     /**
