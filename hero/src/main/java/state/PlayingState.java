@@ -8,7 +8,7 @@ public class PlayingState implements State {
     public void handle(Game game, GUI.ACTION action) {
         game.getArenaController().step(action);
         if (game.getArena().verifyGameOver()) {
-            game.setState(new VictoryState());
+            game.setState(new GameOverState());
         } else if (game.getArena().isLevelCompleted()) {
             game.nextLevel();
         }
