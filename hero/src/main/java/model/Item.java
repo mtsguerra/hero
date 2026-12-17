@@ -15,4 +15,10 @@ public abstract class Item extends Element {
      * @param hero The hero.
      */
     public abstract void applyTo(Hero hero);
+
+    /**
+     * Describes the effect of the item, to show when it is picked up.
+     * @return The pickup message.
+     */
+    public abstract String getPickupMessage();
 }

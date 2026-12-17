@@ -16,4 +16,8 @@ public class Weapon extends Item {
     public void applyTo(Hero hero) {
         hero.increaseAttackPower(ATTACK_BONUS);
     }
+
+    @Override public String getPickupMessage() {
+        return "Weapon: +" + ATTACK_BONUS + " ATK";
+    }
 }

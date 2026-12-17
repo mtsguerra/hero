@@ -30,6 +30,7 @@ public class HeroController {
             default -> null;
         };
         if (position == null) return false;
+        arena.clearMessages();   // a new turn starts, forget the old messages
 
         Monster target = arena.getMonsterAt(position);
         if (target != null) {
@@ -64,6 +65,7 @@ public class HeroController {
         for (Item item : arena.getItems()) {
             if (item.getPosition().equals(arena.getHero().getPosition())) {
                 item.applyTo(arena.getHero());
+                arena.addMessage(item.getPickupMessage());
                 arena.removeItem(item);
                 break; // no other item will be at the same position
             }
@@ -76,7 +78,12 @@ public class HeroController {
      */
     private void attack(Monster monster) {
         monster.takeDamage(arena.getHero().getAttackPower());
-        if (monster.isDead()) arena.killMonster(monster);
+        if (monster.isDead()) {
+            arena.killMonster(monster);
+            arena.addMessage("You killed it!");
+        } else {
+            arena.addMessage("You hit it (" + monster.getHealth() + " left)");
+        }
     }
 
     private void verifyStairsCollision() {

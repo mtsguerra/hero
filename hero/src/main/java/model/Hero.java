@@ -65,13 +65,20 @@ public class Hero extends Element {
         defense += amount;
     }
 
+    public int getDefense() {
+        return defense;
+    }
+
     /**
      * Receives a hit from a monster, reduced by the hero's defense.
      * A hit always deals at least 1 damage.
      * @param damage The damage of the attack before the defense.
+     * @return The damage the hero actually took.
      */
-    public void receiveHit(int damage) {
-        decreaseHealth(Math.max(1, damage - defense));
+    public int receiveHit(int damage) {
+        int taken = Math.max(1, damage - defense);
+        decreaseHealth(taken);
+        return taken;
     }
 
     public void setHealth(int health) {

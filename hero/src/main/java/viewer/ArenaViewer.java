@@ -7,6 +7,7 @@ import model.Position;
 import model.Wall;
 import model.arena.Arena;
 import model.Item;
+import model.Hero;
 
 public class ArenaViewer {
     private final HeroViewer heroViewer = new HeroViewer();
@@ -15,6 +16,7 @@ public class ArenaViewer {
     private final StairsViewer stairsViewer = new StairsViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
     private final ItemViewer itemViewer = new ItemViewer();
+    public static final int HUD_ROWS = 3;
 
      /**
      * Draws the arena elements on the screen.
@@ -41,21 +43,35 @@ public class ArenaViewer {
     }
 
     /**
-     * Draws the health points, coins collected, and the score on the top wall.
+     * Draws the status panel below the arena: hero stats, score and the
+     * messages of the last turn (or the controls when there are none).
      * @param arena The arena to read the values from.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
      * @param timeBonus The current time bonus.
      */
-    // hud on top wall.
     private void drawHud(Arena arena, GUI gui, int totalScore, int timeBonus) {
-        String hpText = " HP:" + arena.getHero().getHealth() + " ";
-        String coinText =" Coins:" + arena.getCoinsCollected() + " ";
-        String scoreText = " Score:" + totalScore + " (TimeBonus: " + timeBonus + ") ";
+        Hero hero = arena.getHero();
+        int y = arena.getHeight();
+        drawHudRow(gui, arena, y, " HP:" + hero.getHealth() + "  ATK:" + hero.getAttackPower()
+                + "  DEF:" + hero.getDefense() + "  Coins:" + arena.getCoinsCollected());
+        drawHudRow(gui, arena, y + 1, " Score:" + totalScore + "  Bonus:" + timeBonus);
+        String message = arena.getMessages().isEmpty()
+                ? " Arrows:move/attack R:restart Q:quit"
+                : " " + String.join(" ", arena.getMessages());
+        drawHudRow(gui, arena, y + 2, message);
+    }
 
-        gui.drawText(new Position(1, 0), hpText, "#FFFFFF", "#333333");
-        gui.drawText(new Position(hpText.length() + 2, 0), coinText, "#FFFFFF", "#333333");
-        gui.drawText(new Position(Math.max(1, arena.getWidth() - scoreText.length() - 1), 0),
-                scoreText, "#FFFFFF", "#333333");
+    /**
+     * Draws one row of the status panel, padded or cut to the arena width.
+     * @param gui The GUI to draw on.
+     * @param arena The arena, used to know the width.
+     * @param y The row to draw on.
+     * @param text The text of the row.
+     */
+    private void drawHudRow(GUI gui, Arena arena, int y, String text) {
+        int width = arena.getWidth();
+        String row = String.format("%-" + width + "s", text).substring(0, width);
+        gui.drawText(new Position(0, y), row, "#FFFFFF", "#333333");
     }
 }
