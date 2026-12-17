@@ -1,10 +1,7 @@
 package viewer;
 
 import gui.GUI;
-import model.Monster;
-import model.PatrolMonster;
-import model.RandomMonster;
-import model.TrackingMonster;
+import model.*;
 
 public class MonsterViewer implements ElementViewer<Monster> {
     /**
@@ -18,12 +15,14 @@ public class MonsterViewer implements ElementViewer<Monster> {
             case PatrolMonster p -> 'P';
             case RandomMonster r -> 'R';
             case TrackingMonster t -> 'T';
+            case AmbushMonster a -> a.isRevealed() ? 'T' : 'P';
             default -> 'M';
         };
         String color = switch (monster) {
             case PatrolMonster p -> "#0000FF";
             case RandomMonster r -> "#800080";
-            case TrackingMonster t -> "#FF8800";
+            case TrackingMonster t -> "#C84B00";
+            case AmbushMonster a -> a.isRevealed() ? "#C84B00" : "#0000FF";
             default -> "#000000";
         };
         gui.drawCharacter(monster.getPosition(), c, color);

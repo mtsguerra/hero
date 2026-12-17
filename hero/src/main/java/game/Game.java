@@ -28,7 +28,7 @@ public class Game {
     private static final int TIME_PENALTY_PER_SEC = 10;
 
     /**
-     * Initializes the game.
+     * Starts the game.
      */
     public Game() throws IOException {
         loadCurrentLevel();

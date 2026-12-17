@@ -5,6 +5,7 @@ import model.Coin;
 import model.Position;
 import model.arena.Arena;
 import model.Monster;
+import model.Item;
 
 public class HeroController {
     private final Arena arena;
@@ -14,11 +15,11 @@ public class HeroController {
     }
 
     /**
-     * Moves the hero.
-     * Retrieves coins at the new position and checks if it reached the door
-     * (when opened).
+     * Moves the hero or, if there is a monster in the target position, attacks it.
+     * After moving, retrieves coins and items at the new position and checks if
+     * it reached the stairs.
      * @param action The action to process.
-     * @return True if the hero moved, false otherwise.
+     * @return True if the hero moved or attacked, false otherwise.
      */
     public boolean processAction(GUI.ACTION action) {
         Position position = switch (action) {
@@ -39,7 +40,8 @@ public class HeroController {
         if (!arena.canMoveElement(position)) return false;
         arena.getHero().setPosition(position);
         retrieveCoins();
-        verifyDoorCollision();
+        pickUpItem();
+        verifyStairsCollision();
         return true;
     }
 
@@ -53,8 +55,18 @@ public class HeroController {
                 break; // no other coin will be at the same position
             }
         }
-        if (arena.getCoinsCollected() >= 5 && arena.getDoor() != null) {
-            arena.getDoor().setOpen(true);
+    }
+
+    /**
+     * Applies the effect of the item at the hero's position and removes it from the arena.
+     */
+    private void pickUpItem() {
+        for (Item item : arena.getItems()) {
+            if (item.getPosition().equals(arena.getHero().getPosition())) {
+                item.applyTo(arena.getHero());
+                arena.removeItem(item);
+                break; // no other item will be at the same position
+            }
         }
     }
 
@@ -67,9 +79,9 @@ public class HeroController {
         if (monster.isDead()) arena.killMonster(monster);
     }
 
-    private void verifyDoorCollision() {
-        if (arena.getDoor() != null && arena.getDoor().isOpen() &&
-                arena.getDoor().getPosition().equals(arena.getHero().getPosition())) {
+    private void verifyStairsCollision() {
+        if (arena.getStairs() != null &&
+                arena.getStairs().getPosition().equals(arena.getHero().getPosition())) {
             arena.setLevelCompleted(true);
         }
     }

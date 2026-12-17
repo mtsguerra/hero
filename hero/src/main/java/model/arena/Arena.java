@@ -12,15 +12,16 @@ public class Arena {
     private final List<Wall> walls;
     private final boolean[][] wallGrid;
     private final List<Coin> coins;
-    private final Door door;
+    private final List<Item> items;
     private final List<Monster> monsters;
+    private final Stairs stairs;
 
     private boolean levelCompleted;
     private int coinsCollected = 0;
     private int monstersKilled = 0;
 
     /**
-     * Initializes an arena from a map resource file.
+     * Generates an arena from a map resource file.
      * @param mapResourcePath The path to the map resource file.
      */
     public Arena(String mapResourcePath) {
@@ -38,8 +39,9 @@ public class Arena {
             this.walls = loader.getWalls();
             this.wallGrid = loader.getWallGrid();
             this.coins = loader.getCoins();
-            this.door = loader.getDoor();
+            this.items = loader.getItems();
             this.monsters = loader.getMonsters();
+            this.stairs = loader.getStairs();
         } catch (Exception e) {
             throw new RuntimeException("Error loading map: " + mapResourcePath, e);
         }
@@ -57,8 +59,8 @@ public class Arena {
         return monsters;
     }
 
-    public Door getDoor() {
-        return door;
+    public Stairs getStairs() {
+        return stairs;
     }
 
     public int getWidth() {
@@ -73,8 +75,12 @@ public class Arena {
         return hero;
     }
 
-    public boolean isLevelCompleted() {
-        return levelCompleted;
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public void removeItem(Item item) {
+        items.remove(item);
     }
 
     public int getCoinsCollected() {
@@ -92,6 +98,21 @@ public class Arena {
         return null;
     }
 
+    /**
+     * Checks if an element can move to a given position.
+     * Checks if the position is within the arena boundaries and if it is not occupied by a wall.
+     * @param position The position to check.
+     * @return True if the element can move to the position, false otherwise.
+     */
+    public boolean canMoveElement(Position position){
+        int x = position.getX();
+        int y = position.getY();
+        if (x < 0 || x >= width || y < 0 || y >= height){
+            return false;
+        }
+        return !wallGrid[x][y];
+    }
+
     public void killMonster(Monster monster) {
         monsters.remove(monster);
         monstersKilled++;
@@ -106,26 +127,11 @@ public class Arena {
         this.levelCompleted = levelCompleted;
     }
 
-    public void incrementMonstersKilled() {
-        this.monstersKilled++;
-    }
-
     public boolean verifyGameOver(){
         return hero.isDead();
     }
 
-    /**
-     * Checks if an element can move to a given position.
-     * Checks if the position is within the arena boundaries and if it is not occupied by a wall.
-     * @param position The position to check.
-     * @return True if the element can move to the position, false otherwise.
-     */
-    public boolean canMoveElement(Position position){
-        int x = position.getX();
-        int y = position.getY();
-        if (x < 0 || x >= width || y < 0 || y >= height){
-            return false;
-        }
-        return !wallGrid[x][y];
+    public boolean isLevelCompleted() {
+        return levelCompleted;
     }
 }
