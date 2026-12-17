@@ -16,8 +16,7 @@ public class ArenaViewer {
     private final StairsViewer stairsViewer = new StairsViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
     private final ItemViewer itemViewer = new ItemViewer();
-    public static final int HUD_ROWS = 3;
-    private static final String HUD_BG = "#333333";
+    public static final int HUD_ROWS = 4;
     private static final String LABEL = "#B0BEC5";
     private static final int BAR_LENGTH = 10;
 
@@ -80,24 +79,28 @@ public class ArenaViewer {
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
 
-        drawHud(arena, gui, totalScore, timeBonus, levelLabel);
-    }
+        drawHud(arena, gui, totalScore, timeBonus, levelLabel, palette.hud());    }
 
     /**
-     * Draws the status panel below the arena: health bar and stats, level,
-     * coins, key and score, and the messages of the last turn (or the controls
-     * when there are none).
+     * Draws the status panel below the arena: a separator line, then the health
+     * bar and stats, the level, coins, key and score, and the messages of the
+     * last turn (or the controls when there are none).
      * @param arena The arena to read the values from.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
      * @param timeBonus The current time bonus.
      * @param levelLabel The text that tells the level.
+     * @param bg The background colour of the panel.
      */
-    private void drawHud(Arena arena, GUI gui, int totalScore, int timeBonus, String levelLabel) {
+    private void drawHud(Arena arena, GUI gui, int totalScore, int timeBonus,
+                         String levelLabel, String bg) {
         Hero hero = arena.getHero();
         int y = arena.getHeight();
         String health = healthColor(hero.getHealth());
-        drawHudSegments(gui, arena, y,
+
+        gui.drawText(new Position(0, y), "\u2500".repeat(arena.getWidth()), LABEL, bg);
+
+        drawHudSegments(gui, arena, y + 1, bg,
                 new Segment(" HP ", LABEL),
                 new Segment(healthBar(hero.getHealth(), hero.getMaxHealth()), health),
                 new Segment(" " + hero.getHealth(), health),
@@ -108,7 +111,7 @@ public class ArenaViewer {
                 new Segment("  Pot ", LABEL),
                 new Segment(String.valueOf(hero.getPotions()), "#FF5252"));
 
-        drawHudSegments(gui, arena, y + 1,
+        drawHudSegments(gui, arena, y + 2, bg,
                 new Segment(" " + levelLabel, "#FFFFFF"),
                 new Segment("  Coins ", LABEL),
                 new Segment(String.valueOf(arena.getCoinsCollected()), "#FFEB3B"),
@@ -120,10 +123,10 @@ public class ArenaViewer {
                 new Segment(String.valueOf(timeBonus), "#FFFFFF"));
 
         if (arena.getMessages().isEmpty()) {
-            drawHudSegments(gui, arena, y + 2,
+            drawHudSegments(gui, arena, y + 3, bg,
                     new Segment(" Arrows:move  H:potion  R:restart  Q:quit", "#90A4AE"));
         } else {
-            drawHudSegments(gui, arena, y + 2,
+            drawHudSegments(gui, arena, y + 3, bg,
                     new Segment(" " + String.join("  ", arena.getMessages()), "#FFFFFF"));
         }
     }
@@ -156,13 +159,14 @@ public class ArenaViewer {
      * @param gui The GUI to draw on.
      * @param arena The arena, used to know the width.
      * @param y The row to draw on.
+     * @param bg The background colour of the panel.
      * @param segments The pieces of text and their colours.
      */
-    private void drawHudSegments(GUI gui, Arena arena, int y, Segment... segments) {
-        drawHudRow(gui, arena, y, ""); // paints the row background first
+    private void drawHudSegments(GUI gui, Arena arena, int y, String bg, Segment... segments) {
+        gui.drawText(new Position(0, y), " ".repeat(arena.getWidth()), LABEL, bg); // paints the row first
         int x = 0;
         for (Segment segment : segments) {
-            gui.drawText(new Position(x, y), segment.text(), segment.color(), HUD_BG);
+            gui.drawText(new Position(x, y), segment.text(), segment.color(), bg);
             x += segment.text().length();
         }
     }
@@ -183,18 +187,5 @@ public class ArenaViewer {
                 }
             }
         }
-    }
-
-    /**
-     * Draws one row of the status panel, padded or cut to the arena width.
-     * @param gui The GUI to draw on.
-     * @param arena The arena, used to know the width.
-     * @param y The row to draw on.
-     * @param text The text of the row.
-     */
-    private void drawHudRow(GUI gui, Arena arena, int y, String text) {
-        int width = arena.getWidth();
-        String row = String.format("%-" + width + "s", text).substring(0, width);
-        gui.drawText(new Position(0, y), row, "#FFFFFF", HUD_BG);
     }
 }

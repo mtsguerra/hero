@@ -58,4 +58,16 @@ public record Palette(String ground, String tree, String pine, String grass, Str
         run.add(LEVELS.get(LEVELS.size() - 1));
         return run;
     }
+
+    /**
+     * Gets the background colour of the status panel: a darker shade of the tree colour.
+     * @return The colour, as a hex text.
+     */
+    public String hud() {
+        int rgb = Integer.parseInt(tree.substring(1), 16);
+        int r = (rgb >> 16 & 0xFF) / 2;
+        int g = (rgb >> 8 & 0xFF) / 2;
+        int b = (rgb & 0xFF) / 2;
+        return String.format("#%02X%02X%02X", r, g, b);
+    }
 }

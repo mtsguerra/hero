@@ -45,7 +45,13 @@ public class MenuState implements State {
         drawLegend(game, 17, 15, "\u2261", "#F06292", "stairs");
         drawLegend(game, 17, 26, "O", "#FFEB3B", "coin");
 
-        drawCentered(game, 20, " PRESS ENTER TO START ", BG, GOLD);
+        drawCentered(game, 19, "- MONSTERS -", GOLD, BG);
+        drawLegend(game, 20, 5, "R", "#E040FB", "random");
+        drawLegend(game, 20, 16, "P", "#64B5F6", "patrol");
+        drawLegend(game, 20, 27, "T", "#FF9800", "hunter");
+        drawCentered(game, 21, "Some P are not what they seem...", TEXT, BG);
+
+        drawCentered(game, 24, " PRESS ENTER TO START ", BG, GOLD);
     }
 
     /**
