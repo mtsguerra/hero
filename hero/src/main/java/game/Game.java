@@ -16,8 +16,12 @@ public class Game {
     private final ArenaViewer arenaViewer = new ArenaViewer();
     private ArenaController arenaController;
     private Arena arena;
-    private final List<String> levelFiles = List.of("levels/level1.txt", "levels/level2.txt");
-    private int currentLevelIndex = 0;
+    private final List<String> levelFiles = List.of(
+            "levels/level1.txt",
+            "levels/level2.txt",
+            "levels/level3.txt",
+            "levels/level4.txt",
+            "levels/level5.txt");    private int currentLevelIndex = 0;
     private State state = new PlayingState();
     private int heroHealth = 100;
 
