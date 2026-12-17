@@ -58,16 +58,18 @@ public class MenuState implements State {
      * Writes a key and what it does, aligned in two columns.
      */
     private void drawControl(Game game, int y, String key, String action) {
-        game.drawAt(10, y, key, WHITE, BG);
-        game.drawAt(18, y, action, TEXT, BG);
+        int left = (game.getScreenWidth() - 40) / 2;
+        game.drawAt(left + 10, y, key, WHITE, BG);
+        game.drawAt(left + 18, y, action, TEXT, BG);
     }
 
     /**
      * Writes an item symbol in its own colour, followed by its name.
      */
     private void drawLegend(Game game, int y, int x, String symbol, String color, String label) {
-        game.drawAt(x, y, symbol, color, BG);
-        game.drawAt(x + 2, y, label, TEXT, BG);
+        int left = (game.getScreenWidth() - 40) / 2;
+        game.drawAt(left + x, y, symbol, color, BG);
+        game.drawAt(left + x + 2, y, label, TEXT, BG);
     }
 
     @Override

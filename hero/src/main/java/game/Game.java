@@ -17,16 +17,19 @@ import java.util.List;
 public class Game {
     private GUI gui;
     private static final int INITIAL_BONUS = 1000;
-    private static final int PENALTY_PER_TURN = 5;
+    private static final int PENALTY_PER_TURN = 3;
     private final ArenaViewer arenaViewer = new ArenaViewer();
     private ArenaController arenaController;
     private Arena arena;
-    private final List<String> levelFiles = List.of(
-            "levels/level1.txt",
-            "levels/level2.txt",
-            "levels/level3.txt",
-            "levels/level4.txt",
-            "levels/level5.txt");
+    private static final List<List<String>> LEVEL_VARIANTS = List.of(
+            List.of("levels/level1.txt", "levels/level1b.txt", "levels/level1c.txt"),
+            List.of("levels/level2.txt", "levels/level2b.txt", "levels/level2c.txt"),
+            List.of("levels/level3.txt", "levels/level3b.txt", "levels/level3c.txt"),
+            List.of("levels/level4.txt", "levels/level4b.txt", "levels/level4c.txt"),
+            List.of("levels/level5.txt", "levels/level5b.txt", "levels/level5c.txt"),
+            List.of("levels/level6.txt", "levels/level6b.txt", "levels/level6c.txt"),
+            List.of("levels/level7.txt", "levels/level7b.txt", "levels/level7c.txt"));
+    private List<String> levelFiles;
     private List<Palette> palettes;
     private final Random random = new Random();
     private int currentLevelIndex = 0;
@@ -38,9 +41,20 @@ public class Game {
      * Starts the game.
      */
     public Game() throws IOException {
+        this.levelFiles = pickLevels();
         this.palettes = Palette.randomRun(random);
         loadCurrentLevel();
         this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight() + ArenaViewer.HUD_ROWS);
+    }
+
+    /**
+     * Picks one random variant for each level, so every run is different.
+     * @return The files of the levels of this run, in order.
+     */
+    private List<String> pickLevels() {
+        return LEVEL_VARIANTS.stream()
+                .map(variants -> variants.get(random.nextInt(variants.size())))
+                .toList();
     }
 
     private void loadCurrentLevel() {
@@ -56,7 +70,7 @@ public class Game {
         this.currentLevelIndex = 0;
         this.accumulatedScore = 0;
         this.carriedHero = null;
-        this.state = new PlayingState();
+        this.levelFiles = pickLevels();
         this.palettes = Palette.randomRun(random);
         this.state = new PlayingState();
         loadCurrentLevel();
