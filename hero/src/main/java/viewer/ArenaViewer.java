@@ -18,19 +18,18 @@ public class ArenaViewer {
     private final ItemViewer itemViewer = new ItemViewer();
     public static final int HUD_ROWS = 3;
 
-     /**
-     * Draws the arena elements on the screen.
+    /**
+     * Draws the arena elements on the screen in the colours of the first level.
      * In order: fills the background, draws the walls, stairs, coins, items,
-     * monsters, and lastly the hero. Also, draws the health points, coins
-     * collected, and the score on the top wall.
+     * monsters, and lastly the hero, followed by the status panel below the arena.
      * @param arena The arena to draw.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
      * @param timeBonus The current time bonus.
      */
-     public void draw(Arena arena, GUI gui, int totalScore, int timeBonus) {
-         draw(arena, gui, totalScore, timeBonus, 0);
-     }
+    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus) {
+        draw(arena, gui, totalScore, timeBonus, 0);
+    }
 
     /**
      * Draws the arena in the colours of the given level.
@@ -41,14 +40,25 @@ public class ArenaViewer {
      * @param levelIndex The index of the level, which picks the colours.
      */
     public void draw(Arena arena, GUI gui, int totalScore, int timeBonus, int levelIndex) {
-        Palette palette = Palette.forLevel(levelIndex);
+        draw(arena, gui, totalScore, timeBonus, Palette.forLevel(levelIndex));
+    }
+
+    /**
+     * Draws the arena in the colours of the given palette.
+     * @param arena The arena to draw.
+     * @param gui The GUI to draw on.
+     * @param totalScore The current total score.
+     * @param timeBonus The current bonus.
+     * @param palette The colours and symbols of the scenery.
+     */
+    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus, Palette palette) {
         // background
         gui.fillBackground(arena.getWidth(), arena.getHeight(), palette.ground());
         drawGrass(arena, gui, palette);
         // arena elements
         for (Wall wall : arena.getWalls()) wallViewer.draw(wall, gui, palette);
         if (arena.getStairs() != null) stairsViewer.draw(arena.getStairs(), gui, arena.getHero().hasKey());
-        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
+        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui, palette);
         for (Item item : arena.getItems()) itemViewer.draw(item, gui);
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
@@ -89,7 +99,7 @@ public class ArenaViewer {
         for (int y = 1; y < arena.getHeight() - 1; y++) {
             for (int x = 1; x < arena.getWidth() - 1; x++) {
                 if (Math.floorMod((x * 83492791) ^ (y * 41852203), 11) == 0) {
-                    gui.drawCharacter(new Position(x, y), '"', palette.grass());
+                    gui.drawCharacter(new Position(x, y), palette.grassSymbol(), palette.grass());
                 }
             }
         }
