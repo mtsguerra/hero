@@ -3,6 +3,8 @@ package state;
 import game.Game;
 import gui.GUI;
 
+import java.util.List;
+
 public class VictoryState implements State {
     @Override
     public void handle(Game game, GUI.ACTION action) {
@@ -11,7 +13,11 @@ public class VictoryState implements State {
 
     @Override
     public void drawOverlay(Game game) {
-        game.drawBanner("VICTORY! Final Score: " + game.getAccumulatedScore() + " (R: Restart | Q: Quit)", "#FFFFFF", "#008800");
+        EndScreen.draw(game, "V I C T O R Y", "#0F3D1A", "#FFD54F", List.of(
+                "You escaped the forest!",
+                "All " + game.getLevelCount() + " levels cleared",
+                "",
+                "Final score: " + game.getAccumulatedScore()));
     }
 
     @Override
