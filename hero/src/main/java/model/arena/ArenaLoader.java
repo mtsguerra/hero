@@ -81,8 +81,9 @@ public class ArenaLoader {
                     case '\u2665' -> items.add(new HealthPotion(x, y));
                     case '\u2020' -> items.add(new Weapon(x, y));
                     case '\u03A6' -> items.add(new Armor(x, y));
-                    case 'O' -> coins.add(new Coin(x, y));
+                    case '\u2666' -> items.add(new Key(x, y));
                     case '\u2261' -> this.stairs = new Stairs(x, y);
+                    case 'O' -> coins.add(new Coin(x, y));
                     case 'R' -> monsters.add(new RandomMonster(x, y));
                     case 'P' -> monsters.add(new PatrolMonster(x, y));
                     case 'T' -> monsters.add(new TrackingMonster(x, y, hero));

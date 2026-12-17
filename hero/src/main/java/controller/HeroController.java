@@ -89,7 +89,11 @@ public class HeroController {
     private void verifyStairsCollision() {
         if (arena.getStairs() != null &&
                 arena.getStairs().getPosition().equals(arena.getHero().getPosition())) {
-            arena.setLevelCompleted(true);
+            if (arena.getHero().hasKey()) {
+                arena.setLevelCompleted(true);
+            } else {
+                arena.addMessage("Locked! Find the key");
+            }
         }
     }
 }
