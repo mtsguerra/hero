@@ -7,6 +7,7 @@ public class Hero extends Element {
     private int defense = 0;
     private int health = 100;
     private int attackPower = 10;
+    private boolean hasKey = false;
 
     /**
      * Generates the hero at a position.
@@ -47,6 +48,14 @@ public class Hero extends Element {
 
     public int getAttackPower() {
         return attackPower;
+    }
+
+    public boolean hasKey() {
+        return hasKey;
+    }
+
+    public void giveKey() {
+        hasKey = true;
     }
 
     /**
