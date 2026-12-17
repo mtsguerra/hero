@@ -24,7 +24,7 @@ public class HeroController {
      */
     public boolean processAction(GUI.ACTION action) {
         if (action == GUI.ACTION.HEAL) {
-            arena.clearMessages();
+            startTurn();
             return drinkPotion();
         }
         Position position = switch (action) {
@@ -35,7 +35,7 @@ public class HeroController {
             default -> null;
         };
         if (position == null) return false;
-        arena.clearMessages();   // a new turn starts, forget the old messages
+        startTurn();
 
         Monster target = arena.getMonsterAt(position);
         if (target != null) {
@@ -49,6 +49,14 @@ public class HeroController {
         pickUpItem();
         verifyStairsCollision();
         return true;
+    }
+
+    /**
+     * Starts a new turn: forgets the messages and the hit of the previous one.
+     */
+    private void startTurn() {
+        arena.clearMessages();
+        arena.getHero().clearHit();
     }
 
     /**

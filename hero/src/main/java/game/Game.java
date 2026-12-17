@@ -8,7 +8,9 @@ import model.arena.Arena;
 import state.*;
 import viewer.ArenaViewer;
 import model.Hero;
+import viewer.Palette;
 
+import java.util.Random;
 import java.io.IOException;
 import java.util.List;
 
@@ -25,16 +27,18 @@ public class Game {
             "levels/level3.txt",
             "levels/level4.txt",
             "levels/level5.txt");
+    private List<Palette> palettes;
+    private final Random random = new Random();
     private int currentLevelIndex = 0;
     private Hero carriedHero;
     private State state = new MenuState();
-    //scoring fields
     private int accumulatedScore = 0;
 
     /**
      * Starts the game.
      */
     public Game() throws IOException {
+        this.palettes = Palette.randomRun(random);
         loadCurrentLevel();
         this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight() + ArenaViewer.HUD_ROWS);
     }
@@ -45,12 +49,15 @@ public class Game {
             arena.getHero().copyStatsFrom(carriedHero);
         }
         this.arenaController = new ArenaController(arena);
+        arena.addMessage("Level " + getCurrentLevel() + "/" + getLevelCount() + ": find the key");
     }
 
     public void restartGame() {
         this.currentLevelIndex = 0;
         this.accumulatedScore = 0;
         this.carriedHero = null;
+        this.state = new PlayingState();
+        this.palettes = Palette.randomRun(random);
         this.state = new PlayingState();
         loadCurrentLevel();
     }
@@ -124,7 +131,9 @@ public class Game {
      */
     private void draw() throws IOException {
         gui.clear();
-        arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus());
+        int last = palettes.size() - 1;
+        arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus(),
+                palettes.get(Math.min(currentLevelIndex, last)));
         state.drawOverlay(this);
         gui.refresh();
     }

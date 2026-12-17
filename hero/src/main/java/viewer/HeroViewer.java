@@ -13,7 +13,12 @@ public class HeroViewer implements ElementViewer<Hero> {
      */
     @Override
     public void draw(Hero hero, GUI gui) {
-        String color = hero.getHealth() < LOW_HEALTH ? "#B71C1C" : "#000000";
+        String color = "#000000";
+        if (hero.wasHit()) {
+            color = "#FF0000";
+        } else if (hero.getHealth() < LOW_HEALTH) {
+            color = "#7F0000";
+        }
         gui.drawCharacter(hero.getPosition(), '@', color);
     }
 }
