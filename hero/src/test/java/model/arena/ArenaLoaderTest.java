@@ -25,22 +25,22 @@ public class ArenaLoaderTest {
     public void testCoins() throws IOException {
         ArenaLoader loader = new ArenaLoader("levels/level1.txt");
 
-        assertEquals(6, loader.getCoins().size());
+        assertEquals(5, loader.getCoins().size());
     }
 
     @Test
     public void testMonsters() throws IOException {
         ArenaLoader loader = new ArenaLoader("levels/level1.txt");
 
-        assertEquals(3, loader.getMonsters().size());
+        assertEquals(4, loader.getMonsters().size());
     }
 
     @Test
-    public void testDoor() throws IOException {
+    public void testStairs() throws IOException {
         ArenaLoader loader = new ArenaLoader("levels/level1.txt");
 
         assertNotNull(loader.getStairs());
-        assertEquals(new model.Position(38, 10),
+        assertEquals(new model.Position(24, 18),
                 loader.getStairs().getPosition());
     }
 

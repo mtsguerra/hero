@@ -9,34 +9,14 @@ public class StairsTest {
         Stairs stairs = new Stairs(3, 5);
 
         assertEquals(new Position(3, 5), stairs.getPosition());
-        assertFalse(stairs.isOpen());
     }
 
     @Test
-    public void testSetOpenTrue() {
+    public void testSetPosition() {
         Stairs stairs = new Stairs(3, 5);
 
-        stairs.setOpen(true);
+        stairs.setPosition(new Position(7, 9));
 
-        assertTrue(stairs.isOpen());
-    }
-
-    @Test
-    public void testSetOpenFalse() {
-        Stairs stairs = new Stairs(3, 5);
-
-        stairs.setOpen(true);
-        stairs.setOpen(false);
-
-        assertFalse(stairs.isOpen());
-    }
-
-    @Test
-    public void testInitialState() {
-        Stairs stairs1 = new Stairs(3, 5);
-        Stairs stairs2 = new Stairs(7, 9);
-
-        assertFalse(stairs1.isOpen());
-        assertFalse(stairs2.isOpen());
+        assertEquals(new Position(7, 9), stairs.getPosition());
     }
 }
