@@ -3,6 +3,7 @@ package model.arena;
 import model.*;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class Arena {
 
@@ -15,6 +16,7 @@ public class Arena {
     private final List<Item> items;
     private final List<Monster> monsters;
     private final Stairs stairs;
+    private final List<String> messages = new ArrayList<>();
 
     private boolean levelCompleted;
     private int coinsCollected = 0;
@@ -133,5 +135,17 @@ public class Arena {
 
     public boolean isLevelCompleted() {
         return levelCompleted;
+    }
+
+    public void addMessage(String message) {
+        messages.add(message);
+    }
+
+    public void clearMessages() {
+        messages.clear();
+    }
+
+    public List<String> getMessages() {
+        return messages;
     }
 }

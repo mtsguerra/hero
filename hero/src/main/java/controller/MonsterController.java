@@ -30,7 +30,8 @@ public class MonsterController {
     public void checkCollisions() {
         for (Monster monster : arena.getMonsters()) {
             if (monster.getPosition().equals(arena.getHero().getPosition())) {
-                arena.getHero().receiveHit(monster.getDamage());
+                int taken = arena.getHero().receiveHit(monster.getDamage());
+                arena.addMessage("It hits you -" + taken);
 
                 Position[] adjacentPositions = new Position[]{
                         new Position(monster.getPosition().getX() + 1, monster.getPosition().getY()),

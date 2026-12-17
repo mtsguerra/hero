@@ -16,4 +16,8 @@ public class Armor extends Item {
     public void applyTo(Hero hero) {
         hero.increaseDefense(DEFENSE_BONUS);
     }
+
+    @Override public String getPickupMessage() {
+        return "Armor: +" + DEFENSE_BONUS + " DEF";
+    }
 }

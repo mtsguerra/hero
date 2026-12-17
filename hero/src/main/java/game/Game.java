@@ -32,8 +32,7 @@ public class Game {
      */
     public Game() throws IOException {
         loadCurrentLevel();
-        this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight());
-    }
+        this.gui = new LanternaGUI(arena.getWidth(), arena.getHeight() + ArenaViewer.HUD_ROWS);    }
     private void loadCurrentLevel() {
         this.arena = new Arena(levelFiles.get(currentLevelIndex), this.heroHealth);
         this.arenaController = new ArenaController(arena);

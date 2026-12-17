@@ -16,4 +16,8 @@ public class HealthPotion extends Item {
     public void applyTo(Hero hero) {
         hero.heal(HEAL_AMOUNT);
     }
+
+    @Override public String getPickupMessage() {
+        return "Potion: +" + HEAL_AMOUNT + " HP";
+    }
 }
