@@ -125,8 +125,7 @@ public class Game {
      */
     private void draw() throws IOException {
         gui.clear();
-        arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus());
-        state.drawOverlay(this);
+        arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus(), currentLevelIndex);        state.drawOverlay(this);
         gui.refresh();
     }
 

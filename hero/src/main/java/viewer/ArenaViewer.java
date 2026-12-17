@@ -28,14 +28,27 @@ public class ArenaViewer {
      * @param totalScore The current total score.
      * @param timeBonus The current time bonus.
      */
-    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus) {
+     public void draw(Arena arena, GUI gui, int totalScore, int timeBonus) {
+         draw(arena, gui, totalScore, timeBonus, 0);
+     }
+
+    /**
+     * Draws the arena in the colours of the given level.
+     * @param arena The arena to draw.
+     * @param gui The GUI to draw on.
+     * @param totalScore The current total score.
+     * @param timeBonus The current bonus.
+     * @param levelIndex The index of the level, which picks the colours.
+     */
+    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus, int levelIndex) {
+        Palette palette = Palette.forLevel(levelIndex);
         // background
-        gui.fillBackground(arena.getWidth(), arena.getHeight(), "#96e072");
-        gui.fillBackground(arena.getWidth(), arena.getHeight(), "#96e072");
-        drawGrass(arena, gui);
+        gui.fillBackground(arena.getWidth(), arena.getHeight(), palette.ground());
+        drawGrass(arena, gui, palette);
         // arena elements
-        for (Wall wall : arena.getWalls()) wallViewer.draw(wall, gui);
-        if (arena.getStairs() != null) stairsViewer.draw(arena.getStairs(), gui, arena.getHero().hasKey());        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
+        for (Wall wall : arena.getWalls()) wallViewer.draw(wall, gui, palette);
+        if (arena.getStairs() != null) stairsViewer.draw(arena.getStairs(), gui, arena.getHero().hasKey());
+        for (Coin coin : arena.getCoins()) coinViewer.draw(coin, gui);
         for (Item item : arena.getItems()) itemViewer.draw(item, gui);
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
@@ -70,12 +83,13 @@ public class ArenaViewer {
      * drawn afterwards covers them.
      * @param arena The arena, used for its size.
      * @param gui The GUI to draw on.
+     * @param palette The colours to use.
      */
-    private void drawGrass(Arena arena, GUI gui) {
+    private void drawGrass(Arena arena, GUI gui, Palette palette) {
         for (int y = 1; y < arena.getHeight() - 1; y++) {
             for (int x = 1; x < arena.getWidth() - 1; x++) {
                 if (Math.floorMod((x * 83492791) ^ (y * 41852203), 11) == 0) {
-                    gui.drawCharacter(new Position(x, y), '"', "#6FBF4A");
+                    gui.drawCharacter(new Position(x, y), '"', palette.grass());
                 }
             }
         }
