@@ -11,11 +11,21 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.swing.SwingTerminalFontConfiguration;
 import model.Position;
 
+import java.awt.Font;
+import java.awt.GraphicsEnvironment;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class LanternaGUI implements GUI {
+    private static final int FONT_SIZE = 20;
+    // in order of priority; the first one installed that can draw a character is used
+    private static final String[] FONT_NAMES = {"Menlo", "DejaVu Sans Mono", "Consolas", Font.MONOSPACED};
+
     private final Screen screen;
     // stores the background color to avoid black squares on characters and
     // elements
@@ -30,6 +40,8 @@ public class LanternaGUI implements GUI {
     public LanternaGUI(int width, int height) throws IOException {
         Terminal terminal = new DefaultTerminalFactory()
                 .setInitialTerminalSize(new TerminalSize(width, height))
+                .setTerminalEmulatorFontConfiguration(createFontConfiguration())
+                .setTerminalEmulatorTitle("Forest Hero")
                 .createTerminal();
         this.screen = new TerminalScreen(terminal);
         this.screen.setCursorPosition(null);
@@ -57,6 +69,21 @@ public class LanternaGUI implements GUI {
             case Enter -> ACTION.SELECT;
             default -> ACTION.NONE;
         };
+    }
+
+    /**
+     * Builds the font configuration of the window: a bigger font, trying the
+     * fonts of {@link #FONT_NAMES} that are installed in this computer.
+     * @return The font configuration for the terminal window.
+     */
+    private static SwingTerminalFontConfiguration createFontConfiguration() {
+        Set<String> installed = new HashSet<>(Arrays.asList(
+                GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()));
+        Font[] fonts = Arrays.stream(FONT_NAMES)
+                .filter(name -> installed.contains(name) || name.equals(Font.MONOSPACED))
+                .map(name -> new Font(name, Font.PLAIN, FONT_SIZE))
+                .toArray(Font[]::new);
+        return SwingTerminalFontConfiguration.newInstance(fonts);
     }
 
     @Override
