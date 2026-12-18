@@ -10,8 +10,8 @@ public class ArenaLoaderTest {
     public void testLevelDimensions() throws IOException {
         ArenaLoader loader = new ArenaLoader("levels/level1.txt");
 
-        assertEquals(40, loader.getWidth());
-        assertEquals(20, loader.getHeight());
+        assertEquals(50, loader.getWidth());
+        assertEquals(24, loader.getHeight());
     }
 
     @Test
@@ -25,7 +25,7 @@ public class ArenaLoaderTest {
     public void testCoins() throws IOException {
         ArenaLoader loader = new ArenaLoader("levels/level1.txt");
 
-        assertEquals(5, loader.getCoins().size());
+        assertEquals(7, loader.getCoins().size());
     }
 
     @Test
@@ -40,7 +40,7 @@ public class ArenaLoaderTest {
         ArenaLoader loader = new ArenaLoader("levels/level1.txt");
 
         assertNotNull(loader.getStairs());
-        assertEquals(new model.Position(24, 18),
+        assertEquals(new model.Position(37, 8),
                 loader.getStairs().getPosition());
     }
 
