@@ -5,6 +5,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class AmbushMonsterTest {
 
+    /**
+     * Verifies that the ambush monster is created with the correct
+     * position, damage, and initial state.
+     */
     @Test
     public void testConstructor() {
         Hero hero = new Hero(10, 5);
@@ -16,6 +20,10 @@ public class AmbushMonsterTest {
         assertFalse(monster.isDead());
     }
 
+    /**
+     * Verifies that the ambush monster remains hidden
+     * when the hero is outside its sight radius.
+     */
     @Test
     public void testNotRevealedWhenHeroIsFarAway() {
         Hero hero = new Hero(10, 5);
@@ -26,6 +34,10 @@ public class AmbushMonsterTest {
         assertFalse(monster.isRevealed());
     }
 
+    /**
+     * Verifies that the ambush monster reveals itself
+     * when the hero enters its sight radius.
+     */
     @Test
     public void testRevealedWhenHeroIsWithinSightRadius() {
         Hero hero = new Hero(8, 5);
@@ -36,6 +48,10 @@ public class AmbushMonsterTest {
         assertTrue(monster.isRevealed());
     }
 
+    /**
+     * Verifies that the ambush monster remains hidden
+     * when the hero is just outside its sight radius.
+     */
     @Test
     public void testNotRevealedJustOutsideSightRadius() {
         Hero hero = new Hero(9, 5);
@@ -46,6 +62,10 @@ public class AmbushMonsterTest {
         assertFalse(monster.isRevealed());
     }
 
+    /**
+     * Verifies that the ambush monster remains revealed
+     * after detecting the hero, even if the hero moves away.
+     */
     @Test
     public void testRemainsRevealedWhenHeroMovesAway() {
         Hero hero = new Hero(8, 5);
@@ -62,6 +82,10 @@ public class AmbushMonsterTest {
         assertTrue(monster.isRevealed());
     }
 
+    /**
+     * Verifies that the ambush monster survives the first hit
+     * and dies when its health reaches zero.
+     */
     @Test
     public void testTakesDamageAndDies() {
         Hero hero = new Hero(10, 5);

@@ -4,6 +4,11 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class HeroTest {
+
+    /**
+     * Verifies that the hero is created with the correct
+     * position and initial health.
+     */
     @Test
     public void testConstructor() {
         Hero hero = new Hero(3, 5);
@@ -12,6 +17,9 @@ public class HeroTest {
         assertEquals(100, hero.getHealth());
     }
 
+    /**
+     * Verifies that the hero moves one position upwards.
+     */
     @Test
     public void testMoveUp() {
         Hero hero = new Hero(3, 5);
@@ -19,6 +27,10 @@ public class HeroTest {
         assertEquals(new Position(3, 4), hero.moveUp());
     }
 
+
+    /**
+     * Verifies that the hero moves one position downwards.
+     */
     @Test
     public void testMoveDown() {
         Hero hero = new Hero(3, 5);
@@ -26,6 +38,9 @@ public class HeroTest {
         assertEquals(new Position(3, 6), hero.moveDown());
     }
 
+    /**
+     * Verifies that the hero moves one position to the left.
+     */
     @Test
     public void testMoveLeft() {
         Hero hero = new Hero(3, 5);
@@ -33,6 +48,9 @@ public class HeroTest {
         assertEquals(new Position(2, 5), hero.moveLeft());
     }
 
+    /**
+     * Verifies that the hero moves one position to the right.
+     */
     @Test
     public void testMoveRight() {
         Hero hero = new Hero(3, 5);
@@ -40,6 +58,9 @@ public class HeroTest {
         assertEquals(new Position(4, 5), hero.moveRight());
     }
 
+    /**
+     * Verifies that taking damage decreases the hero's health.
+     */
     @Test
     public void testDecreaseHealth() {
         Hero hero = new Hero(3, 5);
@@ -49,6 +70,9 @@ public class HeroTest {
         assertEquals(70, hero.getHealth());
     }
 
+    /**
+     * Verifies that the hero's health cannot become negative.
+     */
     @Test
     public void testHealthCannotBeNegative() {
         Hero hero = new Hero(3, 5);
@@ -58,6 +82,9 @@ public class HeroTest {
         assertEquals(0, hero.getHealth());
     }
 
+    /**
+     * Verifies that the hero is considered dead when health reaches zero.
+     */
     @Test
     public void testIsDead() {
         Hero hero = new Hero(3, 5);
@@ -69,6 +96,9 @@ public class HeroTest {
         assertTrue(hero.isDead());
     }
 
+    /**
+     * Verifies that the hero's health can be set to a specific value.
+     */
     @Test
     public void testSetHealth() {
         Hero hero = new Hero(3, 5);
@@ -78,6 +108,9 @@ public class HeroTest {
         assertEquals(50, hero.getHealth());
     }
 
+    /**
+     * Verifies that increasing attack power updates the hero's damage.
+     */
     @Test
     public void testIncreaseAttackPower() {
         Hero hero = new Hero(3, 5);
@@ -87,6 +120,10 @@ public class HeroTest {
         assertEquals(15, hero.getAttackPower());
     }
 
+    /**
+     * Verifies that defense reduces incoming damage
+     * and that the hero is marked as hit.
+     */
     @Test
     public void testReceiveHitWithDefense() {
         Hero hero = new Hero(3, 5);
@@ -99,6 +136,10 @@ public class HeroTest {
         assertTrue(hero.wasHit());
     }
 
+    /**
+     * Verifies that the hero takes at least one damage
+     * even when defense exceeds the incoming attack.
+     */
     @Test
     public void testReceiveHitMinimumDamage() {
         Hero hero = new Hero(3, 5);
@@ -110,6 +151,9 @@ public class HeroTest {
         assertEquals(99, hero.getHealth());
     }
 
+    /**
+     * Verifies that the hit indicator can be reset after an attack.
+     */
     @Test
     public void testClearHit() {
         Hero hero = new Hero(3, 5);
@@ -122,6 +166,10 @@ public class HeroTest {
         assertFalse(hero.wasHit());
     }
 
+    /**
+     * Verifies that using a potion restores health
+     * and decreases the number of available potions.
+     */
     @Test
     public void testUsePotion() {
         Hero hero = new Hero(3, 5);
@@ -134,6 +182,9 @@ public class HeroTest {
         assertEquals(0, hero.getPotions());
     }
 
+    /**
+     * Verifies that healing cannot exceed the hero's maximum health.
+     */
     @Test
     public void testHealCannotExceedMaxHealth() {
         Hero hero = new Hero(3, 5);
@@ -145,6 +196,9 @@ public class HeroTest {
         assertTrue(hero.isHealthFull());
     }
 
+    /**
+     * Verifies that the hero receives and keeps a key.
+     */
     @Test
     public void testGiveKey() {
         Hero hero = new Hero(3, 5);
@@ -156,6 +210,10 @@ public class HeroTest {
         assertTrue(hero.hasKey());
     }
 
+    /**
+     * Verifies that the hero's health, attack, defense and potions
+     * are copied to the next hero without changing its position.
+     */
     @Test
     public void testCopyStatsFrom() {
         Hero previousHero = new Hero(3, 5);
