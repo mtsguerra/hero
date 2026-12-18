@@ -16,8 +16,6 @@ import java.util.List;
 
 public class Game {
     private GUI gui;
-    private static final int INITIAL_BONUS = 1000;
-    private static final int PENALTY_PER_TURN = 3;
     private final ArenaViewer arenaViewer = new ArenaViewer();
     private ArenaController arenaController;
     private Arena arena;
@@ -35,7 +33,7 @@ public class Game {
     private int currentLevelIndex = 0;
     private Hero carriedHero;
     private State state = new MenuState();
-    private int accumulatedScore = 0;
+    private final Score score = new Score();
 
     /**
      * Starts the game.
@@ -68,7 +66,7 @@ public class Game {
 
     public void restartGame() {
         this.currentLevelIndex = 0;
-        this.accumulatedScore = 0;
+        score.reset();
         this.carriedHero = null;
         this.levelFiles = pickLevels();
         this.palettes = Palette.randomRun(random);
@@ -80,21 +78,15 @@ public class Game {
      * Gets the bonus of the current level, which shrinks with every turn spent.
      * @return The current bonus, never below zero.
      */
-    private int getCurrentTimeBonus() {
-        if (state.isFinished()) {
-            return 0;
-        }
-        return Math.max(0, INITIAL_BONUS - arena.getTurns() * PENALTY_PER_TURN);
+    private int getCurrentRoundBonus() {
+        return state.isFinished() ? 0 : score.bonus(arena);
     }
 
     public int getTotalCurrentScore() {
         if (state.isVictory()) {
-            return accumulatedScore;
+            return score.getBanked();
         }
-        return accumulatedScore
-                + (arena.getCoinsCollected() * 100)
-                + (arena.getMonstersKilled() * 150)
-                + getCurrentTimeBonus();
+        return score.getBanked() + score.levelPoints(arena, getCurrentRoundBonus());
     }
 
     public int getCurrentLevel() {
@@ -118,17 +110,11 @@ public class Game {
     }
 
     public int getAccumulatedScore() {
-        return accumulatedScore;
+        return score.getBanked();
     }
 
     public void nextLevel() {
-        // Bank the current level's score plus bonuses into the persistent bank
-        accumulatedScore += (arena.getCoinsCollected() * 100)
-                + (arena.getMonstersKilled() * 150)
-                + getCurrentTimeBonus()
-                + 500
-                + (arena.getHero().getHealth() * 5);
-
+        score.bank(arena);
         carriedHero = arena.getHero();
         carriedHero.heal(10);
         currentLevelIndex++;
@@ -146,16 +132,11 @@ public class Game {
     private void draw() throws IOException {
         gui.clear();
         int last = palettes.size() - 1;
-        arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentTimeBonus(),
+        arenaViewer.draw(arena, gui, getTotalCurrentScore(), getCurrentRoundBonus(),
                 palettes.get(Math.min(currentLevelIndex, last)),
                 "Lv " + getCurrentLevel() + "/" + getLevelCount());
         state.drawOverlay(this);
         gui.refresh();
-    }
-
-    public void drawBanner(String message, String fg, String bg) {
-        int startX = Math.max(1, (arena.getWidth() - message.length()) / 2);
-        gui.drawText(new Position(startX, arena.getHeight() / 2), message, fg, bg);
     }
 
     public int getScreenWidth() {
@@ -189,7 +170,7 @@ public class Game {
     /**
      * Runs the game.
      */
-    public void run() {
+    public void run() throws IOException {
         try {
             while (true) {
                 draw();
@@ -203,5 +184,6 @@ public class Game {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        finally { gui.close(); }
     }
 }

@@ -25,7 +25,8 @@ public class MonsterController {
      * Verifies if the hero collides with any monsters in the arena.
      * Iterates through the list of monsters to check if any monster's position matches
      * the hero's current position. If a match is found, the hero's health is decreased
-     * by 10, and the monster is moved to an adjacent position not occupied by a wall.
+     * by the monster's damage, and the monster is moved to an adjacent
+     * position not occupied by a wall.
      */
     public void checkCollisions() {
         for (Monster monster : arena.getMonsters()) {

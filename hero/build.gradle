@@ -6,6 +6,12 @@ plugins {
     id 'info.solidsoft.pitest' version '1.15.0' // Mutation testing
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
 application {
     mainClass.set("Application")
 }
