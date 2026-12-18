@@ -3,3 +3,5 @@
 .obsidian
 .gitingore
 
+out/
+.DS_Store
