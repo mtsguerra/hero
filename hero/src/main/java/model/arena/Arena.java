@@ -19,6 +19,7 @@ public class Arena {
     private final List<String> messages = new ArrayList<>();
 
     private boolean levelCompleted;
+    private Difficulty difficulty = Difficulty.NORMAL;
     private int coinsCollected = 0;
     private int monstersKilled = 0;
     private int turns = 0;
@@ -151,6 +152,14 @@ public class Arena {
 
     public boolean isLevelCompleted() {
         return levelCompleted;
+    }
+
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
     }
 
     public void addMessage(String message) {

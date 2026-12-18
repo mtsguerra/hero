@@ -2,6 +2,7 @@ package state;
 
 import game.Game;
 import gui.GUI;
+import model.Difficulty;
 
 public class MenuState implements State {
     private static final String BG = "#0F3D1A";
@@ -12,8 +13,12 @@ public class MenuState implements State {
 
     @Override
     public void handle(Game game, GUI.ACTION action) {
-        if (action == GUI.ACTION.SELECT) game.restartGame();
-    }
+        switch (action) {
+            case SELECT -> game.restartGame();
+            case LEFT -> game.previousDifficulty();
+            case RIGHT -> game.nextDifficulty();
+            default -> { }
+        }    }
 
     @Override
     public void drawOverlay(Game game) {
@@ -49,9 +54,23 @@ public class MenuState implements State {
         drawLegend(game, 20, 5, "R", "#E040FB", "random");
         drawLegend(game, 20, 16, "P", "#64B5F6", "patrol");
         drawLegend(game, 20, 27, "T", "#FF9800", "hunter");
-        drawCentered(game, 21, "Some P are not what they seem...", TEXT, BG);
+        drawCentered(game, 21, "Some P are not what they seem...", "#7FA073", BG);
+        Difficulty difficulty = game.getDifficulty();
+        String color = switch (difficulty) {
+            case EASY -> "#81C784";
+            case NORMAL -> WHITE;
+            case HARD -> "#FF5252";
+        };
+        String hint = switch (difficulty) {
+            case EASY -> "Weaker monsters, more healing";
+            case NORMAL -> "The standard adventure";
+            case HARD -> "Stronger monsters, no healing";
+        };
+        drawCentered(game, 22, "- DIFFICULTY (Left / Right) -", GOLD, BG);
+        drawCentered(game, 23, "<  " + difficulty.getLabel() + "  >", color, BG);
+        drawCentered(game, 24, hint, TEXT, BG);
 
-        drawCentered(game, 24, " PRESS ENTER TO START ", BG, GOLD);
+        drawCentered(game, 26, " PRESS ENTER TO START ", BG, GOLD);
     }
 
     /**

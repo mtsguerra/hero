@@ -3,6 +3,7 @@ package game;
 import controller.ArenaController;
 import gui.GUI;
 import gui.LanternaGUI;
+import model.Difficulty;
 import model.Position;
 import model.arena.Arena;
 import state.*;
@@ -34,6 +35,7 @@ public class Game {
     private Hero carriedHero;
     private State state = new MenuState();
     private final Score score = new Score();
+    private Difficulty difficulty = Difficulty.NORMAL;
 
     /**
      * Starts the game.
@@ -97,6 +99,18 @@ public class Game {
         return levelFiles.size();
     }
 
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+
+    public void nextDifficulty() {
+        difficulty = difficulty.next();
+    }
+
+    public void previousDifficulty() {
+        difficulty = difficulty.previous();
+    }
+
     public void setState(State state) {
         this.state = state;
     }
@@ -116,7 +130,7 @@ public class Game {
     public void nextLevel() {
         score.bank(arena);
         carriedHero = arena.getHero();
-        carriedHero.heal(10);
+        carriedHero.heal(difficulty.getLevelHeal());
         currentLevelIndex++;
         if (currentLevelIndex < levelFiles.size()) {
             loadCurrentLevel();

@@ -12,7 +12,6 @@ public class Score {
     private static final int LEVEL_POINTS = 500;
     private static final int HEALTH_POINTS = 5;
     private static final int INITIAL_BONUS = 1000;
-    private static final int PENALTY_PER_TURN = 3;
 
     private int banked = 0;
 
@@ -37,8 +36,7 @@ public class Score {
      * @return The bonus, never below zero.
      */
     public int bonus(Arena arena) {
-        return Math.max(0, INITIAL_BONUS - arena.getTurns() * PENALTY_PER_TURN);
-    }
+        return Math.max(0, INITIAL_BONUS - arena.getTurns() * arena.getDifficulty().getTurnPenalty());    }
 
     /**
      * Counts the points the current level has given so far.
