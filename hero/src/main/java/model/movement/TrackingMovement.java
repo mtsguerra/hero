@@ -44,6 +44,13 @@ public class TrackingMovement implements MovementStrategy {
         }
 
         Position next = new Position(current.getX() + stepX, current.getY() + stepY);
-        return walkable.test(next) ? next : current;
+        if (walkable.test(next)) return next;
+
+        // blocked on the main axis: try the other one, then wander
+        Position other = stepX != 0
+                ? new Position(current.getX(), current.getY() + Integer.compare(diffY, 0))
+                : new Position(current.getX() + Integer.compare(diffX, 0), current.getY());
+        if (!other.equals(current) && walkable.test(other)) return other;
+        return wander.move(current, walkable);
     }
 }

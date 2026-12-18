@@ -28,10 +28,10 @@ public class ArenaViewer {
      * @param arena The arena to draw.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
-     * @param timeBonus The current time bonus.
+     * @param roundBonus The current round bonus.
      */
-    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus) {
-        draw(arena, gui, totalScore, timeBonus, 0);
+    public void draw(Arena arena, GUI gui, int totalScore, int roundBonus) {
+        draw(arena, gui, totalScore, roundBonus, 0);
     }
 
     /**
@@ -39,11 +39,12 @@ public class ArenaViewer {
      * @param arena The arena to draw.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
-     * @param timeBonus The current bonus.
+     * @param roundBonus The current bonus.
      * @param levelIndex The index of the level, which picks the colours.
      */
-    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus, int levelIndex) {
-        draw(arena, gui, totalScore, timeBonus, Palette.forLevel(levelIndex));
+    public void draw(Arena arena, GUI gui, int totalScore, int roundBonus,
+                     int levelIndex) {
+        draw(arena, gui, totalScore, roundBonus, Palette.forLevel(levelIndex));
     }
 
     /**
@@ -51,11 +52,12 @@ public class ArenaViewer {
      * @param arena The arena to draw.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
-     * @param timeBonus The current bonus.
+     * @param roundBonus The current bonus.
      * @param palette The colours and symbols of the scenery.
      */
-    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus, Palette palette) {
-        draw(arena, gui, totalScore, timeBonus, palette, "");
+    public void draw(Arena arena, GUI gui, int totalScore, int roundBonus,
+                     Palette palette) {
+        draw(arena, gui, totalScore, roundBonus, palette, "");
     }
 
     /**
@@ -63,11 +65,12 @@ public class ArenaViewer {
      * @param arena The arena to draw.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
-     * @param timeBonus The current bonus.
+     * @param roundBonus The current bonus.
      * @param palette The colours and symbols of the scenery.
      * @param levelLabel The text that tells the level, such as "Lv 3/7".
      */
-    public void draw(Arena arena, GUI gui, int totalScore, int timeBonus, Palette palette,
+    public void draw(Arena arena, GUI gui, int totalScore, int roundBonus,
+                     Palette palette,
                      String levelLabel) {
         gui.fillBackground(arena.getWidth(), arena.getHeight(), palette.ground());
         drawGrass(arena, gui, palette);
@@ -79,7 +82,7 @@ public class ArenaViewer {
         for (Monster monster : arena.getMonsters()) monsterViewer.draw(monster, gui);
         heroViewer.draw(arena.getHero(), gui);
 
-        drawHud(arena, gui, totalScore, timeBonus, levelLabel, palette.hud());    }
+        drawHud(arena, gui, totalScore, roundBonus, levelLabel, palette.hud());    }
 
     /**
      * Draws the status panel below the arena: a separator line, then the health
@@ -88,11 +91,11 @@ public class ArenaViewer {
      * @param arena The arena to read the values from.
      * @param gui The GUI to draw on.
      * @param totalScore The current total score.
-     * @param timeBonus The current time bonus.
+     * @param roundBonus The current round bonus.
      * @param levelLabel The text that tells the level.
      * @param bg The background colour of the panel.
      */
-    private void drawHud(Arena arena, GUI gui, int totalScore, int timeBonus,
+    private void drawHud(Arena arena, GUI gui, int totalScore, int roundBonus,
                          String levelLabel, String bg) {
         Hero hero = arena.getHero();
         int y = arena.getHeight();
@@ -120,7 +123,7 @@ public class ArenaViewer {
                 new Segment("  Score ", LABEL),
                 new Segment(String.valueOf(totalScore), "#FFFFFF"),
                 new Segment("  Bonus ", LABEL),
-                new Segment(String.valueOf(timeBonus), "#FFFFFF"));
+                new Segment(String.valueOf(roundBonus), "#FFFFFF"));
 
         if (arena.getMessages().isEmpty()) {
             drawHudSegments(gui, arena, y + 3, bg,
