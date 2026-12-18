@@ -54,6 +54,7 @@ public class LanternaGUI implements GUI {
             case ArrowDown -> ACTION.DOWN;
             case ArrowLeft -> ACTION.LEFT;
             case ArrowRight -> ACTION.RIGHT;
+            case Enter -> ACTION.SELECT;
             default -> ACTION.NONE;
         };
     }
