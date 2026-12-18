@@ -1,12 +1,14 @@
 package model;
 
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 public class PatrolMonsterTest {
+
+    /**
+     * Verifies that the patrol monster is created
+     * at the correct initial position.
+     */
     @Test
     public void testConstructor() {
         PatrolMonster monster = new PatrolMonster(3, 5);
@@ -14,33 +16,43 @@ public class PatrolMonsterTest {
         assertEquals(new Position(3, 5), monster.getPosition());
     }
 
+    /**
+     * Verifies that the patrol monster moves one position
+     * to the right when the destination is free.
+     */
     @Test
     public void testMoveRight() {
         PatrolMonster monster = new PatrolMonster(3, 5);
 
-        Position newPosition = monster.move();
+        monster.move(position -> true);
 
-        assertEquals(new Position(4, 5), newPosition);
+        assertEquals(new Position(4, 5), monster.getPosition());
     }
 
+    /**
+     * Verifies that the patrol monster reverses direction
+     * when its path is blocked.
+     */
     @Test
-    public void testReverseDirection() {
+    public void testReverseDirectionWhenBlocked() {
         PatrolMonster monster = new PatrolMonster(3, 5);
 
-        monster.reverseDirection();
+        monster.move(position -> position.getX() != 4);
 
-        Position newPosition = monster.move();
-
-        assertEquals(new Position(2, 5), newPosition);
+        assertEquals(new Position(2, 5), monster.getPosition());
     }
 
+    /**
+     * Verifies that the patrol monster remains in its position
+     * when movement is blocked in both directions.
+     */
     @Test
-    public void testDraw() {
+    public void testStayWhenBothDirectionsBlocked() {
         PatrolMonster monster = new PatrolMonster(3, 5);
-        TextGraphics graphics = mock(TextGraphics.class);
 
-        monster.draw(graphics);
+        monster.move(position -> false);
 
-        verify(graphics).putString(new TerminalPosition(3, 5), "P");
+        assertEquals(new Position(3, 5), monster.getPosition());
     }
 }
+

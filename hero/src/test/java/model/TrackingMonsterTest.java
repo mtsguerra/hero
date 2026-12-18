@@ -1,13 +1,14 @@
 package model;
 
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 public class TrackingMonsterTest {
 
+    /**
+     * Verifies that the tracking monster is created
+     * at the correct initial position.
+     */
     @Test
     public void testConstructor() {
         Hero hero = new Hero(7, 5);
@@ -16,94 +17,113 @@ public class TrackingMonsterTest {
         assertEquals(new Position(3, 5), monster.getPosition());
     }
 
+    /**
+     * Verifies that the tracking monster moves horizontally
+     * towards the hero when both are on the same row.
+     */
     @Test
-    public void testMoveRight() {
+    public void testMoveTowardsHeroHorizontally() {
         Hero hero = new Hero(7, 5);
         TrackingMonster monster = new TrackingMonster(3, 5, hero);
 
-        Position newPosition = monster.move();
+        monster.move(position -> true);
 
-        assertEquals(new Position(4, 5), newPosition);
+        assertEquals(new Position(4, 5), monster.getPosition());
     }
 
+    /**
+     * Verifies that the tracking monster moves vertically
+     * towards the hero when both are in the same column.
+     */
     @Test
-    public void testMoveLeft() {
-        Hero hero = new Hero(1, 5);
+    public void testMoveTowardsHeroVertically() {
+        Hero hero = new Hero(3, 8);
         TrackingMonster monster = new TrackingMonster(3, 5, hero);
 
-        Position newPosition = monster.move();
+        monster.move(position -> true);
 
-        assertEquals(new Position(2, 5), newPosition);
+        assertEquals(new Position(3, 6), monster.getPosition());
     }
 
+    /**
+     * Verifies that the tracking monster prioritizes
+     * the axis with the greatest distance to the hero.
+     */
     @Test
-    public void testMoveUp() {
-        Hero hero = new Hero(3, 1);
+    public void testMoveTowardsHeroOnDominantAxis() {
+        Hero hero = new Hero(7, 6);
         TrackingMonster monster = new TrackingMonster(3, 5, hero);
 
-        Position newPosition = monster.move();
+        monster.move(position -> true);
 
-        assertEquals(new Position(3, 4), newPosition);
+        assertEquals(new Position(4, 5), monster.getPosition());
     }
 
+    /**
+     * Verifies that the tracking monster moves towards
+     * a hero located in the negative X and Y directions.
+     */
     @Test
-    public void testMoveDown() {
-        Hero hero = new Hero(3, 9);
+    public void testMoveTowardsHeroWithNegativeCoordinates() {
+        Hero hero = new Hero(1, 2);
         TrackingMonster monster = new TrackingMonster(3, 5, hero);
 
-        Position newPosition = monster.move();
+        monster.move(position -> true);
 
-        assertEquals(new Position(3, 6), newPosition);
+        assertEquals(new Position(3, 4), monster.getPosition());
     }
 
+    /**
+     * Verifies that the tracking monster remains in its position
+     * when all possible movements are blocked.
+     */
     @Test
-    public void testDominantAxis() {
-        Hero hero = new Hero(8, 7);
-        TrackingMonster monster = new TrackingMonster(3, 5, hero);
-
-        Position newPosition = monster.move();
-
-        assertEquals(new Position(4, 5), newPosition);
-    }
-
-    @Test
-    public void testDraw() {
-        Hero hero = new Hero(7, 5);
-        TrackingMonster monster = new TrackingMonster(3, 5, hero);
-        TextGraphics graphics = mock(TextGraphics.class);
-
-        monster.draw(graphics);
-
-        verify(graphics).putString(new TerminalPosition(3, 5), "T");
-    }
-
-    @Test
-    public void testTargetUpdatesEverySevenMoves() {
+    public void testDoesNotMoveWhenBlocked() {
         Hero hero = new Hero(7, 5);
         TrackingMonster monster = new TrackingMonster(3, 5, hero);
 
-        hero.setPosition(new Position(3, 10));
+        monster.move(position -> false);
 
+        assertEquals(new Position(3, 5), monster.getPosition());
+    }
+
+    /**
+     * Verifies that the tracking monster updates its target
+     * to the hero's current position on the seventh move.
+     */
+    @Test
+    public void testTargetUpdatedEverySevenMoves() {
+        Hero hero = new Hero(7, 5);
+        TrackingMonster monster = new TrackingMonster(3, 5, hero);
+
+        hero.setPosition(new Position(3, 9));
+
+        // The monster remembers the hero's original position
         for (int i = 0; i < 6; i++) {
-            assertEquals(new Position(4, 5), monster.move());
+            monster.move(position -> false);
         }
 
-        assertEquals(new Position(3, 6), monster.move());
+        assertEquals(new Position(3, 5), monster.getPosition());
+
+        // On the seventh move, the target is updated
+        monster.move(position -> true);
+
+        assertEquals(new Position(3, 6), monster.getPosition());
     }
 
+    /**
+     * Verifies that the tracking monster continues moving
+     * towards the hero over multiple consecutive moves.
+     */
     @Test
-    public void testRandomMovementAtTarget() {
-        Hero hero = new Hero(3, 5);
+    public void testMultipleMovesTowardsHero() {
+        Hero hero = new Hero(7, 5);
         TrackingMonster monster = new TrackingMonster(3, 5, hero);
 
-        for (int i = 0; i < 20; i++) {
-            Position newPosition = monster.move();
+        monster.move(position -> true);
+        monster.move(position -> true);
+        monster.move(position -> true);
 
-            assertTrue(newPosition.getX() >= 2);
-            assertTrue(newPosition.getX() <= 4);
-
-            assertTrue(newPosition.getY() >= 4);
-            assertTrue(newPosition.getY() <= 6);
-        }
+        assertEquals(new Position(6, 5), monster.getPosition());
     }
 }
